@@ -3,7 +3,7 @@
 <!-- Warm Minimalist Header matching PassLite UI -->
 
 <h1>
-<img src="./assets/logo-header.svg" alt="PassLite" height="64">
+<img src="./assets/logo_header.svg" alt="PassLite" height="64">
 </h1>
 
 <p><strong>Fast, private password generator, passphrase builder, and strength X-Ray right in your browser—with zero network calls, zero ads, and zero tracking.</strong></p>
