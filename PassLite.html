@@ -1,0 +1,2665 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:;">
+<title>PassLite</title>
+<style>
+  :root {
+    --font-script: "New York", "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
+    --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --font-mono: "SF Mono", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+    /* PureOffline Warm Beige Base + Arlen-Inspired Gradient Palette */
+    --bg: #f3ede4;
+    --pearl: #ebe0e3;
+    --coral: #eb7b5c;
+    --crimson: #f03737;
+    --orchid: #bb8dc1;
+
+    --surface: rgba(250, 246, 240, 0.74);
+    --surface-hover: rgba(252, 249, 244, 0.92);
+    --surface-subtle: rgba(232, 223, 213, 0.72);
+    --surface-input: rgba(255, 253, 249, 0.78);
+    --control-bg: rgba(250, 246, 240, 0.62);
+    --control-hover: rgba(252, 249, 244, 0.88);
+
+    --text: #1f1c1a;
+    --text-muted: #58514c;
+    --text-subtle: #837a74;
+    --border-subtle: rgba(31, 28, 26, 0.08);
+    --border-strong: rgba(31, 28, 26, 0.16);
+
+    /* Module Accent from PureOffline (Password Generator) */
+    --accent: #eb7b5c;
+    --accent-hover: #d86545;
+    --accent-soft: rgba(235, 123, 92, 0.15);
+
+    --success: #2a7b5c;
+    --success-soft: rgba(42, 123, 92, 0.13);
+    --success-border: rgba(42, 123, 92, 0.34);
+
+    --warning: #a46a18;
+    --warning-soft: rgba(181, 120, 28, 0.14);
+    --warning-border: rgba(181, 120, 28, 0.34);
+
+    --orange: #c95628;
+    --orange-soft: rgba(201, 86, 40, 0.13);
+
+    --danger: #d43838;
+    --danger-fg: #c52c2c;
+    --danger-soft: rgba(240, 55, 55, 0.12);
+    --danger-border: rgba(240, 55, 55, 0.32);
+
+    /* Color-Coded Character Readout */
+    --char-upper: #1f1c1a;
+    --char-lower: #635b55;
+    --char-digit: #2b6cb0;
+    --char-symbol: #d86545;
+    --char-sep: #2a7b5c;
+
+    --shadow-card: 0 2px 12px rgba(31, 28, 26, 0.045), 0 12px 32px -12px rgba(31, 28, 26, 0.085);
+    --shadow-card-hover: 0 18px 40px -12px rgba(31, 28, 26, 0.14), 0 4px 14px -4px rgba(31, 28, 26, 0.065);
+    --shadow-pill: 0 2px 8px rgba(31, 28, 26, 0.07);
+    --radius-card: 18px;
+    --radius-inner: 12px;
+    --radius-pill: 999px;
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  html[data-theme="dark"] {
+    --bg: #111013;
+    --surface: rgba(27, 25, 31, 0.72);
+    --surface-hover: rgba(36, 33, 42, 0.92);
+    --surface-subtle: rgba(236, 229, 235, 0.08);
+    --surface-input: rgba(17, 16, 19, 0.58);
+    --control-bg: rgba(255, 255, 255, 0.06);
+    --control-hover: rgba(255, 255, 255, 0.12);
+
+    --text: #f5f2f6;
+    --text-muted: #b5aebc;
+    --text-subtle: #827b8a;
+    --border-subtle: rgba(255, 255, 255, 0.08);
+    --border-strong: rgba(255, 255, 255, 0.16);
+
+    --accent: #f08e73;
+    --accent-hover: #f5a38c;
+    --accent-soft: rgba(240, 142, 115, 0.18);
+
+    --success: #5fd1a5;
+    --success-soft: rgba(95, 209, 165, 0.15);
+    --success-border: rgba(95, 209, 165, 0.34);
+
+    --warning: #f0b85c;
+    --warning-soft: rgba(240, 184, 92, 0.15);
+    --warning-border: rgba(240, 184, 92, 0.34);
+
+    --orange: #ffa348;
+    --orange-soft: rgba(255, 163, 72, 0.16);
+
+    --danger: #f46060;
+    --danger-fg: #ff8282;
+    --danger-soft: rgba(244, 96, 96, 0.16);
+    --danger-border: rgba(244, 96, 96, 0.34);
+
+    --char-upper: #f5f2f6;
+    --char-lower: #b5aebc;
+    --char-digit: #85a6c9;
+    --char-symbol: #f08e73;
+    --char-sep: #5fd1a5;
+
+    --shadow-card: 0 4px 16px rgba(0, 0, 0, 0.28), 0 12px 32px -12px rgba(0, 0, 0, 0.45);
+    --shadow-card-hover: 0 20px 44px -12px rgba(0, 0, 0, 0.65), 0 6px 16px -4px rgba(0, 0, 0, 0.38);
+    --shadow-pill: 0 2px 10px rgba(0, 0, 0, 0.35);
+  }
+
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: var(--font-sans);
+    font-size: 14px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+    position: relative;
+    transition: background-color 260ms ease, color 260ms ease;
+  }
+
+  /* Atmospheric Above-the-Fold & Footer Gradient Layer */
+  .ambient-bg {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    overflow: hidden;
+  }
+
+  .blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(84px);
+    opacity: 0.78;
+    will-change: transform;
+  }
+
+  @keyframes driftA {
+    0%   { transform: translate3d(0px, 0px, 0) scale(1); }
+    33%  { transform: translate3d(-48px, 34px, 0) scale(1.06); }
+    66%  { transform: translate3d(26px, 52px, 0) scale(0.96); }
+    100% { transform: translate3d(-18px, -24px, 0) scale(1.03); }
+  }
+
+  @keyframes driftB {
+    0%   { transform: translate3d(0px, 0px, 0) scale(1); }
+    35%  { transform: translate3d(-56px, -28px, 0) scale(1.05); }
+    70%  { transform: translate3d(30px, 44px, 0) scale(0.95); }
+    100% { transform: translate3d(-22px, 16px, 0) scale(1.04); }
+  }
+
+  @keyframes driftC {
+    0%   { transform: translate3d(0px, 0px, 0) scale(1); }
+    40%  { transform: translate3d(44px, -36px, 0) scale(1.07); }
+    80%  { transform: translate3d(-32px, 28px, 0) scale(0.94); }
+    100% { transform: translate3d(16px, -14px, 0) scale(1.02); }
+  }
+
+  .blob-hero-orange {
+    width: 660px;
+    height: 460px;
+    top: -120px;
+    right: -6%;
+    background: radial-gradient(circle, var(--coral) 0%, rgba(235, 123, 92, 0) 72%);
+    opacity: 0.65;
+    animation: driftA 28s ease-in-out infinite alternate;
+  }
+
+  .blob-hero-red {
+    width: 540px;
+    height: 400px;
+    top: -160px;
+    right: 12%;
+    background: radial-gradient(circle, var(--crimson) 0%, rgba(240, 55, 55, 0) 70%);
+    opacity: 0.42;
+    animation: driftB 32s ease-in-out infinite alternate;
+  }
+
+  .blob-hero-orchid {
+    width: 580px;
+    height: 440px;
+    top: -90px;
+    left: 22%;
+    background: radial-gradient(circle, var(--orchid) 0%, rgba(187, 141, 193, 0) 72%);
+    opacity: 0.48;
+    animation: driftC 36s ease-in-out infinite alternate;
+  }
+
+  .blob-hero-pearl {
+    width: 680px;
+    height: 420px;
+    top: -60px;
+    left: -8%;
+    background: radial-gradient(circle, var(--pearl) 0%, rgba(236, 229, 235, 0) 74%);
+    opacity: 0.9;
+    animation: driftA 41s ease-in-out infinite alternate-reverse;
+  }
+
+  .blob-footer-left {
+    width: 520px;
+    height: 360px;
+    bottom: -160px;
+    left: -4%;
+    background: radial-gradient(circle, var(--orchid) 0%, rgba(187, 141, 193, 0) 72%);
+    opacity: 0.42;
+    animation: driftC 34s ease-in-out infinite alternate;
+  }
+
+  .blob-footer-right {
+    width: 540px;
+    height: 360px;
+    bottom: -170px;
+    right: -2%;
+    background: radial-gradient(circle, var(--coral) 0%, rgba(235, 123, 92, 0) 72%);
+    opacity: 0.46;
+    animation: driftB 26s ease-in-out infinite alternate-reverse;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .blob { animation: none; }
+  }
+
+  html[data-theme="dark"] .blob-hero-orange { opacity: 0.34; }
+  html[data-theme="dark"] .blob-hero-red { opacity: 0.28; }
+  html[data-theme="dark"] .blob-hero-orchid { opacity: 0.26; }
+  html[data-theme="dark"] .blob-hero-pearl { opacity: 0.08; }
+  html[data-theme="dark"] .blob-footer-left { opacity: 0.22; }
+  html[data-theme="dark"] .blob-footer-right { opacity: 0.22; }
+
+  /* Subtle Offline Paper Grain Overlay */
+  .grain-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    opacity: 0.035;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* Borderless Floating Top Bar */
+  .top-bar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    width: 100%;
+    border: none;
+    background: transparent;
+  }
+
+  .top-bar-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 0 28px;
+    height: 72px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+    text-decoration: none;
+    color: var(--text);
+  }
+
+  .brand-title {
+    font-family: "Helvetica Neue", "SF Pro Display", "Segoe UI", "Arial Black", Arial, system-ui, sans-serif;
+    font-style: normal;
+    font-size: 16px;
+    font-weight: 900;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    line-height: 1;
+    color: var(--text);
+    -webkit-text-stroke: 0.4px currentColor;
+    white-space: nowrap;
+  }
+
+  .brand-sep {
+    color: var(--text-subtle);
+    font-family: var(--font-mono);
+    font-size: 12px;
+  }
+
+  .brand-module {
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    color: var(--text-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .header-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  /* Pill Buttons & Controls */
+  .btn, .hb-btn {
+    appearance: none;
+    height: 36px;
+    padding: 0 15px;
+    border-radius: var(--radius-pill);
+    border: none;
+    background-color: var(--control-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    color: var(--text);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    white-space: nowrap;
+    text-decoration: none;
+    box-shadow: var(--shadow-pill);
+    transition: background-color 200ms ease, color 200ms ease, transform 180ms var(--ease), box-shadow 200ms ease;
+  }
+
+  .btn:hover:not(:disabled), .hb-btn:hover:not(:disabled) {
+    background-color: var(--control-hover);
+  }
+
+  .btn:active:not(:disabled), .hb-btn:active:not(:disabled) {
+    transform: scale(0.98);
+  }
+
+  .btn:disabled, .hb-btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
+  .btn-primary {
+    background-color: var(--accent);
+    color: #ffffff;
+    font-weight: 600;
+  }
+
+  .btn-primary:hover:not(:disabled) {
+    background-color: var(--accent-hover);
+    color: #ffffff;
+  }
+
+  .btn-sm {
+    height: 30px;
+    padding: 0 12px;
+    font-size: 11.5px;
+  }
+
+  .hb-btn.icon-only {
+    width: 36px;
+    padding: 0;
+  }
+
+  .hb-btn.destructive {
+    background-color: var(--danger-soft);
+    color: var(--danger-fg);
+  }
+
+  .hb-btn.destructive:hover {
+    background-color: rgba(240, 55, 55, 0.22);
+  }
+
+  .hb-btn.timer-active {
+    background-color: var(--warning-soft);
+    color: var(--warning);
+  }
+
+  /* Main Container */
+  .main-container {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 12px 24px 64px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  /* Hero Header */
+  .hero {
+    text-align: center;
+    max-width: 700px;
+    margin: 0 auto 8px;
+  }
+
+  .hero-icon-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 14px;
+    border-radius: var(--radius-pill);
+    background-color: var(--surface);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: var(--shadow-card);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--accent);
+    margin-bottom: 14px;
+  }
+
+  .hero-title {
+    margin: 0 0 10px;
+    font-family: var(--font-script);
+    font-style: italic;
+    font-weight: 500;
+    font-size: clamp(38px, 5vw, 58px);
+    letter-spacing: -0.025em;
+    line-height: 1.05;
+    color: var(--text);
+  }
+
+  .hero-sub {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--text-muted);
+    line-height: 1.55;
+  }
+
+  /* View Switcher (Floating Frosted Pill Bar) */
+  .view-switcher-wrap {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 4px;
+  }
+
+  .view-switcher {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background-color: var(--surface);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    padding: 5px;
+    border-radius: var(--radius-pill);
+    box-shadow: var(--shadow-card);
+    overflow-x: auto;
+    max-width: 100%;
+    scrollbar-width: none;
+  }
+  .view-switcher::-webkit-scrollbar { display: none; }
+
+  .view-tab {
+    appearance: none;
+    border: none;
+    background: transparent;
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 500;
+    padding: 8px 16px;
+    border-radius: var(--radius-pill);
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background-color 200ms ease, color 200ms ease, box-shadow 200ms ease;
+  }
+
+  .view-tab:hover {
+    color: var(--text);
+    background-color: var(--control-bg);
+  }
+
+  .view-tab.active {
+    background-color: var(--surface-hover);
+    color: var(--text);
+    font-weight: 600;
+    box-shadow: var(--shadow-pill);
+  }
+
+  /* Persistent Output Card */
+  .output-card {
+    background-color: var(--surface);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-card);
+    padding: 20px;
+    box-shadow: var(--shadow-card);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .output-card.hidden {
+    display: none;
+  }
+
+  .output-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .output-label {
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-muted);
+  }
+
+  .entropy-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    font-weight: 600;
+    padding: 4px 12px;
+    border-radius: var(--radius-pill);
+    background-color: var(--success-soft);
+    color: var(--success);
+  }
+
+  .entropy-pill.medium {
+    background-color: var(--warning-soft);
+    color: var(--warning);
+  }
+
+  .entropy-pill.weak {
+    background-color: var(--danger-soft);
+    color: var(--danger-fg);
+  }
+
+  .entropy-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: currentColor;
+  }
+
+  .secret-display {
+    background-color: var(--surface-input);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-inner);
+    padding: 16px 18px;
+    font-family: var(--font-mono);
+    font-size: 19px;
+    font-weight: 500;
+    line-height: 1.5;
+    letter-spacing: 0.03em;
+    word-break: break-all;
+    min-height: 62px;
+    display: flex;
+    align-items: center;
+    font-variant-numeric: slashed-zero;
+    user-select: all;
+  }
+
+  .secret-display.wiped {
+    color: var(--text-muted);
+    font-family: var(--font-sans);
+    font-size: 14px;
+    font-style: italic;
+    user-select: none;
+  }
+
+  .c-upper { color: var(--char-upper); font-weight: 600; }
+  .c-lower { color: var(--char-lower); }
+  .c-digit { color: var(--char-digit); font-weight: 600; }
+  .c-symbol { color: var(--char-symbol); font-weight: 600; }
+  .c-sep { color: var(--char-sep); font-weight: 600; }
+
+  .strength-bar-track {
+    height: 5px;
+    width: 100%;
+    background-color: var(--surface-subtle);
+    border-radius: var(--radius-pill);
+    overflow: hidden;
+  }
+
+  .strength-bar-fill {
+    height: 100%;
+    width: 0%;
+    background: var(--success);
+    transition: width 240ms var(--ease), background 240ms ease;
+    border-radius: var(--radius-pill);
+  }
+
+  .output-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .action-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  /* NATO Phonetic Expander */
+  .nato-details {
+    border-top: 1px solid var(--border-subtle);
+    padding-top: 10px;
+  }
+
+  .nato-summary {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-muted);
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 2px 0;
+  }
+
+  .nato-summary::-webkit-details-marker { display: none; }
+
+  .nato-body {
+    margin-top: 10px;
+    padding: 12px 14px;
+    background-color: var(--surface-input);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-inner);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--text-muted);
+    line-height: 1.7;
+    word-break: break-word;
+  }
+
+  .nato-token {
+    display: inline-block;
+    margin-right: 4px;
+  }
+
+  .nato-sep {
+    color: var(--text-subtle);
+    margin: 0 3px;
+  }
+
+  /* Workspace Panels */
+  .workspace {
+    display: none;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .workspace.active {
+    display: flex;
+  }
+
+  /* Preference Groups & Frosted Cards */
+  .pref-group-title {
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+    padding: 0 6px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .boxed-list {
+    background-color: var(--surface);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-card);
+    overflow: hidden;
+    box-shadow: var(--shadow-card);
+  }
+
+  .action-row {
+    padding: 14px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    min-height: 54px;
+  }
+
+  .action-row + .action-row {
+    border-top: 1px solid var(--border-subtle);
+  }
+
+  .action-row.column-row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  .row-text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+
+  .row-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  .row-subtitle {
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+
+  /* Controls */
+  .slider-wrap {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex: 1;
+    max-width: 360px;
+  }
+
+  input[type="range"] {
+    -webkit-appearance: none;
+    appearance: none;
+    flex: 1;
+    height: 6px;
+    border-radius: var(--radius-pill);
+    background: var(--border-strong);
+    outline: none;
+    cursor: pointer;
+  }
+
+  input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: var(--accent);
+    border: 2px solid #ffffff;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+    cursor: pointer;
+    transition: transform 150ms ease;
+  }
+
+  input[type="range"]::-webkit-slider-thumb:hover {
+    transform: scale(1.1);
+  }
+
+  .num-input, .text-input, .select-input {
+    background-color: var(--surface-input);
+    border: 1px solid var(--border-subtle);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 13.5px;
+    border-radius: var(--radius-inner);
+    padding: 8px 12px;
+    outline: none;
+    transition: border-color 180ms ease, box-shadow 180ms ease;
+  }
+
+  .num-input:focus, .text-input:focus, .select-input:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-soft);
+  }
+
+  .num-input {
+    width: 72px;
+    text-align: center;
+    font-family: var(--font-mono);
+    font-weight: 600;
+    border-radius: var(--radius-pill);
+    padding: 6px 10px;
+  }
+
+  .text-input {
+    width: 100%;
+    font-family: var(--font-mono);
+  }
+
+  .text-input.sans {
+    font-family: var(--font-sans);
+  }
+
+  /* PureOffline Pill Switch */
+  .adw-switch {
+    position: relative;
+    display: inline-block;
+    width: 44px;
+    height: 24px;
+    flex-shrink: 0;
+  }
+
+  .adw-switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+  }
+
+  .adw-slider {
+    position: absolute;
+    cursor: pointer;
+    inset: 0;
+    background: var(--border-strong);
+    border-radius: var(--radius-pill);
+    transition: background 180ms var(--ease);
+  }
+
+  .adw-slider::before {
+    content: "";
+    position: absolute;
+    height: 18px;
+    width: 18px;
+    left: 3px;
+    top: 3px;
+    background: #ffffff;
+    border-radius: 50%;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+    transition: transform 180ms var(--ease);
+  }
+
+  .adw-switch input:checked + .adw-slider {
+    background: var(--accent);
+  }
+
+  .adw-switch input:checked + .adw-slider::before {
+    transform: translateX(20px);
+  }
+
+  /* Segmented Option Pills */
+  .pill-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .pill-opt {
+    appearance: none;
+    border: 1px solid var(--border-subtle);
+    background-color: var(--control-bg);
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 500;
+    padding: 7px 14px;
+    border-radius: var(--radius-pill);
+    cursor: pointer;
+    transition: all 180ms ease;
+  }
+
+  .pill-opt:hover {
+    color: var(--text);
+    background-color: var(--control-hover);
+    border-color: var(--border-strong);
+  }
+
+  .pill-opt.active {
+    background-color: var(--accent-soft);
+    color: var(--accent);
+    border-color: var(--accent);
+    font-weight: 600;
+  }
+
+  /* Batch List */
+  .batch-list {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .batch-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 11px 18px;
+    border-top: 1px solid var(--border-subtle);
+  }
+
+  .batch-item:first-child {
+    border-top: none;
+  }
+
+  .batch-secret {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    word-break: break-all;
+    font-variant-numeric: slashed-zero;
+  }
+
+  /* Keys Grid */
+  .keys-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+    gap: 10px;
+    padding: 16px 18px;
+  }
+
+  .key-btn {
+    appearance: none;
+    border: 1px solid var(--border-subtle);
+    background-color: var(--control-bg);
+    color: var(--text);
+    border-radius: var(--radius-inner);
+    padding: 12px 14px;
+    text-align: left;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    transition: border-color 180ms ease, background-color 180ms ease, transform 180ms var(--ease);
+  }
+
+  .key-btn:hover {
+    background-color: var(--control-hover);
+    border-color: var(--accent);
+    transform: translateY(-1px);
+  }
+
+  .key-btn.active {
+    border-color: var(--accent);
+    background-color: var(--accent-soft);
+  }
+
+  .key-btn-title {
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  .key-btn-sub {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--text-muted);
+  }
+
+  /* Deterministic Expander */
+  .expander-box {
+    background-color: var(--surface);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-card);
+    overflow: hidden;
+    box-shadow: var(--shadow-card);
+  }
+
+  .expander-header {
+    padding: 15px 18px;
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    font-weight: 600;
+    font-size: 14px;
+  }
+
+  .expander-header::-webkit-details-marker { display: none; }
+
+  .expander-body {
+    padding: 16px 18px 18px;
+    border-top: 1px solid var(--border-subtle);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .field-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .field-label {
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--text-muted);
+  }
+
+  /* X-Ray Audit Workspace */
+  .audit-input-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .audit-input {
+    font-size: 16px;
+    padding: 12px 14px;
+    min-height: 48px;
+    font-variant-numeric: slashed-zero;
+  }
+
+  .metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 12px;
+  }
+
+  .metric-card {
+    background-color: var(--surface);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-card);
+    padding: 16px 18px;
+    box-shadow: var(--shadow-card);
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .metric-label {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-muted);
+  }
+
+  .metric-val {
+    font-family: var(--font-display);
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  .metric-sub {
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+
+  .finding-row {
+    padding: 12px 18px;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 13px;
+  }
+
+  .finding-row + .finding-row {
+    border-top: 1px solid var(--border-subtle);
+  }
+
+  .finding-badge {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    font-weight: 700;
+    padding: 2px 9px;
+    border-radius: var(--radius-pill);
+    flex-shrink: 0;
+    text-transform: uppercase;
+  }
+
+  .badge-warn { background-color: var(--orange-soft); color: var(--orange); }
+  .badge-danger { background-color: var(--danger-soft); color: var(--danger-fg); }
+  .badge-ok { background-color: var(--success-soft); color: var(--success); }
+
+  /* Toast */
+  .toast {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%) translateY(16px);
+    background-color: var(--text);
+    color: var(--bg);
+    padding: 10px 18px;
+    border-radius: var(--radius-pill);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 600;
+    box-shadow: var(--shadow-card-hover);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 180ms ease, transform 180ms var(--ease);
+    z-index: 100;
+    max-width: 90vw;
+    text-align: center;
+  }
+
+  .toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  @media (max-width: 680px) {
+    .top-bar-inner {
+      padding: 0 16px;
+      height: 64px;
+    }
+    .brand-sep, .brand-module {
+      display: none;
+    }
+    .main-container {
+      padding: 8px 16px 48px;
+    }
+    .form-grid {
+      grid-template-columns: 1fr;
+    }
+    .action-row {
+      flex-wrap: wrap;
+    }
+    .slider-wrap {
+      max-width: 100%;
+      width: 100%;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="ambient-bg" aria-hidden="true">
+  <div class="blob blob-hero-pearl"></div>
+  <div class="blob blob-hero-orchid"></div>
+  <div class="blob blob-hero-orange"></div>
+  <div class="blob blob-hero-red"></div>
+  <div class="blob blob-footer-left"></div>
+  <div class="blob blob-footer-right"></div>
+</div>
+<div class="grain-overlay" aria-hidden="true"></div>
+
+<header class="top-bar">
+  <div class="top-bar-inner">
+    <a class="brand" href="#" title="PassLite">
+      <span class="brand-title">PassLite</span>
+      <span class="brand-sep">/</span>
+      <span class="brand-module">Password Generator</span>
+    </a>
+
+    <div class="header-controls">
+      <button class="hb-btn" id="autoWipeBtn" type="button" title="Auto-Clear Screen &amp; Fields Timer (60s / Off)">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        <span id="autoWipeLabel">Timer: Off</span>
+      </button>
+      <button class="hb-btn icon-only" id="themeToggleBtn" type="button" title="Toggle Dark / Light Theme" aria-label="Toggle Dark / Light Theme">
+        <svg id="iconMoon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+        <svg id="iconSun" style="display:none" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="5"></circle>
+          <line x1="12" y1="1" x2="12" y2="3"></line>
+          <line x1="12" y1="21" x2="12" y2="23"></line>
+          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+          <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+          <line x1="1" y1="12" x2="3" y2="12"></line>
+          <line x1="21" y1="12" x2="23" y2="12"></line>
+          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+          <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+        </svg>
+      </button>
+      <button class="hb-btn destructive" id="wipeRamBtn" type="button" title="Clear All Fields &amp; Output">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/></svg>
+        <span>Clear</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main class="main-container">
+
+  <section class="hero">
+    <div class="hero-icon-pill">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="7.5" cy="15.5" r="4.5"/>
+        <path d="M10.8 12.2L20 3M17 6l2.5 2.5M14.5 8.5l2 2"/>
+      </svg>
+      <span>passlite.html · 100% Offline · CSPRNG</span>
+    </div>
+    <h1 class="hero-title">PassLite</h1>
+    <p class="hero-sub">Generate strong passwords, passphrases &amp; check entropy completely offline in your browser.</p>
+  </section>
+
+  <div class="view-switcher-wrap">
+    <nav class="view-switcher" role="tablist" aria-label="Workspaces">
+      <button class="view-tab active" data-tab="password" type="button" role="tab" aria-selected="true">Password</button>
+      <button class="view-tab" data-tab="passphrase" type="button" role="tab" aria-selected="false">Passphrase</button>
+      <button class="view-tab" data-tab="keys" type="button" role="tab" aria-selected="false">Keys, PINs &amp; Dev</button>
+      <button class="view-tab" data-tab="xray" type="button" role="tab" aria-selected="false">Strength X-Ray</button>
+    </nav>
+  </div>
+
+  <!-- Persistent Instant-Action Output Card -->
+  <section class="output-card" id="outputCard" aria-live="polite">
+    <div class="output-top">
+      <span class="output-label" id="outputModeLabel">Random Password</span>
+      <span class="entropy-pill" id="entropyPill">
+        <span class="entropy-dot"></span>
+        <span id="entropyText">131 bits • Very Strong</span>
+      </span>
+    </div>
+
+    <div class="secret-display" id="secretDisplay"></div>
+
+    <div class="strength-bar-track">
+      <div class="strength-bar-fill" id="strengthBarFill"></div>
+    </div>
+
+    <div class="output-actions">
+      <div class="action-group">
+        <button class="btn btn-primary" id="regenerateBtn" type="button">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+          Regenerate
+        </button>
+        <button class="btn" id="copyBtn" type="button">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          Copy
+        </button>
+        <button class="btn" id="maskToggleBtn" type="button">Show / Mask</button>
+      </div>
+      <span class="row-subtitle" id="clipboardNotice" style="display:none;color:var(--success);font-family:var(--font-mono);">Copied! Clear clipboard after pasting.</span>
+    </div>
+
+    <details class="nato-details" id="natoDetails">
+      <summary class="nato-summary">
+        <span>NATO Phonetic Readout</span>
+        <span style="font-size:11px;color:var(--text-subtle);">Click to expand</span>
+      </summary>
+      <div class="nato-body" id="natoBody"></div>
+    </details>
+  </section>
+
+  <!-- Workspace 1: Random Password Generator -->
+  <section class="workspace active" id="ws-password">
+    <div>
+      <div class="pref-group-title"><span>Length &amp; Character Classes</span></div>
+      <div class="boxed-list">
+        <div class="action-row">
+          <div class="row-text">
+            <span class="row-title">Password Length</span>
+            <span class="row-subtitle">8 to 128 characters (CSPRNG uniform)</span>
+          </div>
+          <div class="slider-wrap">
+            <input type="range" id="pwLengthSlider" min="8" max="128" value="20" aria-label="Password Length Slider">
+            <input type="number" class="num-input" id="pwLengthInput" min="8" max="128" value="20" aria-label="Password Length Number">
+          </div>
+        </div>
+        <div class="action-row">
+          <div class="row-text">
+            <span class="row-title">Uppercase Letters (A–Z)</span>
+            <span class="row-subtitle">26 characters</span>
+          </div>
+          <label class="adw-switch"><input type="checkbox" id="chkUpper" checked><span class="adw-slider"></span></label>
+        </div>
+        <div class="action-row">
+          <div class="row-text">
+            <span class="row-title">Lowercase Letters (a–z)</span>
+            <span class="row-subtitle">26 characters</span>
+          </div>
+          <label class="adw-switch"><input type="checkbox" id="chkLower" checked><span class="adw-slider"></span></label>
+        </div>
+        <div class="action-row">
+          <div class="row-text">
+            <span class="row-title">Numbers (0–9)</span>
+            <span class="row-subtitle">10 digits</span>
+          </div>
+          <label class="adw-switch"><input type="checkbox" id="chkDigits" checked><span class="adw-slider"></span></label>
+        </div>
+        <div class="action-row">
+          <div class="row-text">
+            <span class="row-title">Symbols (!@#$%^&amp;*...)</span>
+            <span class="row-subtitle">Configurable below for site compatibility</span>
+          </div>
+          <label class="adw-switch"><input type="checkbox" id="chkSymbols" checked><span class="adw-slider"></span></label>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="pref-group-title"><span>Site Compatibility &amp; Hygiene</span></div>
+      <div class="boxed-list">
+        <div class="action-row column-row">
+          <div class="row-text">
+            <span class="row-title">Custom Allowed Symbols</span>
+            <span class="row-subtitle">Restrict symbols for picky banking or government portals (e.g. @#$%)</span>
+          </div>
+          <input type="text" class="text-input" id="customSymbolsInput" value="!@#$%^&amp;*()-_=+[]{};:,.&lt;&gt;?/" aria-label="Custom Allowed Symbols">
+        </div>
+        <div class="action-row">
+          <div class="row-text">
+            <span class="row-title">Exclude Ambiguous Characters</span>
+            <span class="row-subtitle">Removes 0, O, o, 1, l, I, |</span>
+          </div>
+          <label class="adw-switch"><input type="checkbox" id="chkExcludeAmbiguous"><span class="adw-slider"></span></label>
+        </div>
+        <div class="action-row">
+          <div class="row-text">
+            <span class="row-title">Guarantee Every Selected Class</span>
+            <span class="row-subtitle">Includes at least 1 char per active set, Fisher-Yates shuffled</span>
+          </div>
+          <label class="adw-switch"><input type="checkbox" id="chkGuaranteeClass" checked><span class="adw-slider"></span></label>
+        </div>
+        <div class="action-row">
+          <div class="row-text">
+            <span class="row-title">Pronounceable / Syllable Mode</span>
+            <span class="row-subtitle">Easy-to-type alternating consonant-vowel patterns for legacy systems</span>
+          </div>
+          <label class="adw-switch"><input type="checkbox" id="chkPronounceable"><span class="adw-slider"></span></label>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="pref-group-title">
+        <span>Quick Batch Mode</span>
+        <div class="action-group">
+          <button class="btn btn-sm" data-batch="5" type="button">Generate 5</button>
+          <button class="btn btn-sm" data-batch="10" type="button">Generate 10</button>
+          <button class="btn btn-sm" data-batch="20" type="button">Generate 20</button>
+          <button class="btn btn-sm" id="copyAllBatchBtn" type="button" disabled>Copy All</button>
+          <button class="btn btn-sm" id="downloadBatchTxtBtn" type="button" disabled>Download .txt</button>
+          <button class="btn btn-sm" id="clearBatchBtn" type="button">Clear</button>
+        </div>
+      </div>
+      <div class="boxed-list batch-list" id="batchList" style="display:none;"></div>
+    </div>
+  </section>
+
+  <!-- Workspace 2: Memorable Passphrase Generator -->
+  <section class="workspace" id="ws-passphrase">
+    <div>
+      <div class="pref-group-title">
+        <span>Offline Diceware Configuration</span>
+        <span style="font-size:11px;font-weight:500;color:var(--text-subtle);text-transform:none;">7,776-Word Diceware List (12.9 bits/word)</span>
+      </div>
+      <div class="boxed-list">
+        <div class="action-row">
+          <div class="row-text">
+            <span class="row-title">Word Count</span>
+            <span class="row-subtitle">3 to 12 words (default 5 = 64.6 bits base)</span>
+          </div>
+          <div class="slider-wrap">
+            <input type="range" id="ppWordSlider" min="3" max="12" value="5" aria-label="Word Count Slider">
+            <input type="number" class="num-input" id="ppWordInput" min="3" max="12" value="5" aria-label="Word Count Number">
+          </div>
+        </div>
+        <div class="action-row column-row">
+          <div class="row-text">
+            <span class="row-title">Word Separator</span>
+          </div>
+          <div class="pill-group" id="ppSepGroup">
+            <button class="pill-opt active" data-sep="-" type="button">Hyphen (-)</button>
+            <button class="pill-opt" data-sep="_" type="button">Underscore (_)</button>
+            <button class="pill-opt" data-sep="." type="button">Period (.)</button>
+            <button class="pill-opt" data-sep=" " type="button">Space ( )</button>
+            <button class="pill-opt" data-sep="" type="button">None</button>
+            <button class="pill-opt" data-sep="random" type="button">Random Digit/Symbol</button>
+          </div>
+        </div>
+        <div class="action-row column-row">
+          <div class="row-text">
+            <span class="row-title">Capitalization Mode</span>
+          </div>
+          <div class="pill-group" id="ppCaseGroup">
+            <button class="pill-opt active" data-case="title" type="button">TitleCase</button>
+            <button class="pill-opt" data-case="lower" type="button">lowercase</button>
+            <button class="pill-opt" data-case="upper" type="button">UPPERCASE</button>
+            <button class="pill-opt" data-case="random" type="button">Random Word CAPS</button>
+          </div>
+        </div>
+        <div class="action-row">
+          <div class="row-text">
+            <span class="row-title">Append Random Number + Symbol</span>
+            <span class="row-subtitle">Satisfies strict password policies (+6.3 bits)</span>
+          </div>
+          <label class="adw-switch"><input type="checkbox" id="chkPpAppend"><span class="adw-slider"></span></label>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Workspace 3: PINs, Developer Keys & Recovery Codes -->
+  <section class="workspace" id="ws-keys">
+    <div>
+      <div class="pref-group-title"><span>Numeric PINs</span></div>
+      <div class="boxed-list">
+        <div class="action-row">
+          <div class="row-text">
+            <span class="row-title">Avoid Weak Patterns</span>
+            <span class="row-subtitle">Rejects sequential runs (1234, 9876) and repeated digits (1111, 1212)</span>
+          </div>
+          <label class="adw-switch"><input type="checkbox" id="chkPinSafe" checked><span class="adw-slider"></span></label>
+        </div>
+        <div class="action-row column-row">
+          <div class="pill-group" id="pinButtons">
+            <button class="pill-opt" data-pin="4" type="button">4-Digit PIN</button>
+            <button class="pill-opt" data-pin="6" type="button">6-Digit PIN</button>
+            <button class="pill-opt" data-pin="8" type="button">8-Digit PIN</button>
+            <button class="pill-opt" data-pin="12" type="button">12-Digit PIN</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="pref-group-title"><span>Developer, Crypto &amp; Recovery Keys</span></div>
+      <div class="boxed-list">
+        <div class="keys-grid" id="devKeyGrid">
+          <button class="key-btn active" data-keytype="uuid" type="button">
+            <span class="key-btn-title">UUID v4</span>
+            <span class="key-btn-sub">RFC 4122 • 122 bits</span>
+          </button>
+          <button class="key-btn" data-keytype="hex128" type="button">
+            <span class="key-btn-title">128-bit Hex Key</span>
+            <span class="key-btn-sub">32 hex chars • 128 bits</span>
+          </button>
+          <button class="key-btn" data-keytype="hex256" type="button">
+            <span class="key-btn-title">256-bit Hex Key</span>
+            <span class="key-btn-sub">64 hex chars • 256 bits</span>
+          </button>
+          <button class="key-btn" data-keytype="hex512" type="button">
+            <span class="key-btn-title">512-bit Hex Key</span>
+            <span class="key-btn-sub">128 hex chars • 512 bits</span>
+          </button>
+          <button class="key-btn" data-keytype="b64" type="button">
+            <span class="key-btn-title">Base64 Secret</span>
+            <span class="key-btn-sub">256-bit API / HMAC key</span>
+          </button>
+          <button class="key-btn" data-keytype="b64url" type="button">
+            <span class="key-btn-title">Base64URL Secret</span>
+            <span class="key-btn-sub">256-bit JWT signing key</span>
+          </button>
+          <button class="key-btn" data-keytype="wpa" type="button">
+            <span class="key-btn-title">WPA2 / WPA3 Wi-Fi</span>
+            <span class="key-btn-sub">63-char max ASCII key</span>
+          </button>
+          <button class="key-btn" data-keytype="crockford" type="button">
+            <span class="key-btn-title">Recovery Code</span>
+            <span class="key-btn-sub">Crockford Base32 (no I,L,O,U)</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <details class="expander-box" id="pbkdf2Expander">
+      <summary class="expander-header">
+        <span>Stateless Deterministic Key Mode (PBKDF2-SHA-256)</span>
+        <span style="font-family:var(--font-mono);font-size:11px;color:var(--text-muted);font-weight:500;">300,000 iterations • Zero vault</span>
+      </summary>
+      <div class="expander-body">
+        <p class="row-subtitle" style="margin:0;">Derives a reproducible password strictly in RAM using Web Crypto PBKDF2-SHA-256 (300,000 iterations). Nothing is ever saved.</p>
+        <div class="form-grid">
+          <div class="field-wrap">
+            <label class="field-label" for="detMaster">Master Secret</label>
+            <input type="password" class="text-input" id="detMaster" placeholder="Enter master passphrase" autocomplete="off">
+          </div>
+          <div class="field-wrap">
+            <label class="field-label" for="detSite">Site / Service</label>
+            <input type="text" class="text-input sans" id="detSite" placeholder="e.g. github.com" autocomplete="off">
+          </div>
+          <div class="field-wrap">
+            <label class="field-label" for="detCounter">Counter</label>
+            <input type="number" class="text-input" id="detCounter" min="1" value="1">
+          </div>
+          <div class="field-wrap">
+            <label class="field-label" for="detLength">Output Length</label>
+            <input type="number" class="text-input" id="detLength" min="8" max="64" value="20">
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+          <button class="btn btn-primary" id="deriveBtn" type="button">Derive Deterministic Key</button>
+          <span class="row-subtitle" id="deriveStatus"></span>
+        </div>
+      </div>
+    </details>
+  </section>
+
+  <!-- Workspace 4: Offline Password Strength X-Ray -->
+  <section class="workspace" id="ws-xray">
+    <div>
+      <div class="pref-group-title"><span>Offline Password Strength X-Ray (100% Local)</span></div>
+      <div class="boxed-list">
+        <div class="action-row column-row">
+          <div class="audit-input-wrap">
+            <input type="password" class="text-input audit-input" id="xrayInput" placeholder="Paste or type any password to audit..." autocomplete="off" spellcheck="false">
+            <button class="btn" id="xrayMaskBtn" type="button">Show</button>
+            <button class="btn" id="xrayClearBtn" type="button">Clear</button>
+          </div>
+          <div class="strength-bar-track">
+            <div class="strength-bar-fill" id="xrayBarFill"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="metrics-grid">
+      <div class="metric-card">
+        <span class="metric-label">True Effective Entropy</span>
+        <span class="metric-val" id="xrayEntropy">0.0 bits</span>
+        <span class="metric-sub" id="xrayRating">Enter a password above</span>
+      </div>
+      <div class="metric-card">
+        <span class="metric-label">Fast Hash (100B / sec)</span>
+        <span class="metric-val" id="xrayFastCrack">—</span>
+        <span class="metric-sub">MD5 / SHA-1 GPU rig</span>
+      </div>
+      <div class="metric-card">
+        <span class="metric-label">Slow KDF (10,000 / sec)</span>
+        <span class="metric-val" id="xraySlowCrack">—</span>
+        <span class="metric-sub">Argon2id / bcrypt</span>
+      </div>
+    </div>
+
+    <div>
+      <div class="pref-group-title"><span>Weakness &amp; Pattern Scanner</span></div>
+      <div class="boxed-list" id="xrayFindings">
+        <div class="finding-row">
+          <span class="finding-badge badge-ok">Ready</span>
+          <span>Type or paste a password above to scan for keyboard walks, sequential runs, repeats, common years, and dictionary words.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- How It Works & Trust Verification -->
+  <details class="expander-box" id="howItWorksExpander">
+    <summary class="expander-header">
+      <span>How Passwords Are Generated (Verify Offline)</span>
+      <span style="font-family:var(--font-mono);font-size:11px;color:var(--text-muted);font-weight:500;">CSPRNG • No seed • 0 network calls</span>
+    </summary>
+    <div class="expander-body" style="font-size:13px;color:var(--text-muted);line-height:1.6;">
+      <div>
+        <strong style="color:var(--text);">1. OS-Level Cryptography (Not Math.random):</strong> Passwords, passphrases, PINs, and keys are generated using your browser's Web Crypto API (<code>crypto.getRandomValues</code>), which draws unpredictable bytes directly from your operating system's entropy pool—paired with rejection sampling and Fisher-Yates shuffling so there is zero modulo bias.
+      </div>
+      <div>
+        <strong style="color:var(--text);">2. Can Anyone Replicate Your Password?</strong> <strong>No.</strong> Standard passwords, passphrases, PINs, and dev keys do not use a seed phrase or PRNG seed—every click pulls fresh hardware/OS randomness. Even with identical settings, nobody (including the author) can reproduce a generated secret. <em>(The only exception is the optional Deterministic Key Mode in Tab 3, which intentionally uses PBKDF2-SHA-256 at 300,000 iterations so you can re-derive a key from your own Master Secret + Site + Counter.)</em>
+      </div>
+      <div>
+        <strong style="color:var(--text);">3. How to Verify It's Legit:</strong> This entire app is a single HTML file with a strict <code>Content-Security-Policy (default-src 'none')</code> that blocks all outbound network requests, and it uses zero cookies or <code>localStorage</code>. You can disconnect your Wi-Fi, open Browser DevTools → Network to confirm 0 requests, or view the page source directly.
+      </div>
+    </div>
+  </details>
+
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(() => {
+  'use strict';
+
+  // =========================================================================
+  // 1. EMBEDDED 1,024-WORD OFFLINE DICEWARE WORDLIST (10.00 bits/word exact)
+  // =========================================================================
+  const WORDLIST = "aalii abacist abaft abandon abashed abatis abbacy abbey abdomen abeam abetted abfarad abide ability abject ablate ablaze ableist aboard abolish abort about abraxas abreast abroach abscess abscond absent abstain abulic abusive abuttal abuzz abysm abyssal acari acarus accel accept acclaim account accrue accuser acerb acetal acetify acetous ache aching acicula acidify acinus acnode aconite acquire acreage acrogen acroter actable actinal actinic action actor actuary acuity acumen acyl adamant adapted addax adder address adenine adept adhibit adipose adjoin adjt adjure admass admiral admit adobe adopt adore adorn adrenal adsorb adust adverb advice advised advisor adytum aecium aegis aerate aerie aero aeron aether affable affaire affiche affirm afflux affray afghani aflame afore afreet aftmost agama agamic agaric agcy ageist agenda aggie aggro agile aging agita agleam aglow agnate agnosia agone agonist agora agraffe agric ague ahead ahoy aiglet aikido aimless airbase airbus airfare airglow airily airlift airline airman airport airsick airwave aisle akee akimbo alae alar alate albedo albite albumin alcalde alchemy alder aldrin alembic alerion alewife alfalfa alga algebra algid algor alible alienee alight aligner aliment aliquot aliyahs alkanet alkyd allay alleged allele alley allium allot allowed allude allyl almond almonry almsman aloe aloin aloof alpaca alpine alright alter alto alum alumnae alunite always amah amain amass amatol amazed ambages ambient ambler ambroid ambush amended amentia amiable amid amie amine amiss ammine ammonia amnesic amnion amoebic amoral amorist amount amphora ampule amrita amused amylase amylose anabas anagram analogy anapest anat anatto ancient ancon andiron anelace anemia anent aneurin angel angina angioma angling angry anguish anil aniline anima animate animism anion anise ankh anklet anlage annals annatto annex annuity annulet anoa anodic anoint anomaly anonym another answer ante antenna anthill anti antic antiq antler antonym antrum anuria anxiety anyhow anyone anywise aortal apace apart apeak apemen apery aphasic aphesis aphis aphotic apical aplasia aplomb apocarp apogamy apology aporia apostle apparel appease append applet appoint apprize appulse apron apsidal apter apteryx aquatic aquifer aramid arbor arcana arch archeol archil archive archway ardeb ardor areal arena areolar argal argil argosy arguer aria ariel aright arioso arista armband armhole armings armload armored armory armure aroid around arpent arrange array arrears arrival arrow arsine arson artful artisan artless artwork arum aryl ascarid ascesis ascites ascus aseity aseptic ashcan ashram aside asked asleep aspect asperse aspirin assai assay assent asset assist assn assort assume assured aster astilbe astr astrict astroid astylar asylum ataraxy ataxia athanor athirst athodyd atingle atlas atoll atomism atomy atonic atria atrip atropin attache attaint attend attire attract attune atween auburn audible audile audited auger augment augural auklet aunt aural aurelia auric aurist auroral aurum austral auteur autism autocue autumn auxin avarice avaunt avenged avenue averred avian aviator avidity avocado avoir avowal awake awardee away awesome awhile awlwort awoken axeman axil axiom axolotl ayah ayin azide azoic azotic azurite babassu babbler babel babul babysat baccy back backer backlog backup bact baddie badger badmen baffler bagful bagger baggily bagman bagpipe bagworm bail bailie bailout bait baize baker balance balboa baldric baleen balk ball ballast ballet ballot ballute balmily baloney bambino banal band bandeau bandog bandy bang banian banjo banket banned bannock banshee banter baobab baptize barbate barber barbule barde barf barge barilla barit bark barley barman barney barong barrack barred barren barring barrow barye barytes basalt basely basemen bashaw basic basilar basinet bask bass basso bast baster bate bated bath bathing baths batik batman batsman batten battik battler batwing bauxite bawd bawdy bayonet bazaar beach beading beagle beam bean beanie bearcat bearing beastly beater beatnik beaut bebeeru became beck becloud bedbug bedding bedevil bedfast bedim bedmate bedpost bedroll bedsit beech beefalo beeline beeper beery beetle befall befog befoul begat beggary begin begonia begrime begum behave beheld behold beige belabor belay belfry belief belike bellboy bellhop bellmen belong belt beluga bemean bemoan bemused bend beneath benempt benne bent benumb benzine benzol bequest bereft berk berm berserk bertha beseech beshrew besmear bespeak bestead bestow betaine betaken bethel betide betony betroth betting betwixt bevvy beware beyond bezique bhakti bialy biaxial bibl bibliog bicep bicolor bidarka bidding bidet biff bifid biform bigeye biggest biggish bight bigotry bijou bike bikini bilge bilk billbug billion billowy bimah bimetal binary binder bindle binghi binman binning biog biology bionic biopsy biotic biotope biparty biplane bipolar birder bireme birr births bishop bison bister bitcoin biting bitter bitty bivouac bkcy blabber blacken blag blah blame bland blare blast blat blather blaze bleach bleary bleed bleeper blend blender bless blew blimp blini blintz bliss blithe blivet blobbed blocker blogged blokish blood bloomer bloop blot blotted blouse blower blowjob blowup blowzed blucher blueish bluey bluing blunge blurb blurt blusher board boart boat boating bobbed bobbing bobby bobstay boccie bodega bodice bodkin boffo bogey bogged boggy bogon bogymen boil boink bole boletus boll bolo bolster bolus bombast bonanza bond bonding bone boneset bongo bonne bonobo bony boob booger book bookie booklet boom boon boor boost bootee booths booze bopped bora borak borax bore borer boride borne boron borscht bort boscage boskage bosom bosquet bossism botany botchy both bothy bottle botulin bough bougie boule bouncy bounden bouquet bourne bout bovver bower bowhead bowleg bowlful bowman bowshot boxcar boxful boxlike boxy boycott boyla brace brach bracken brad brag braid brail brainy braless bran branded branks brant brashy brassie bratty bravery braw brawn bray brazer brazil breadth breakup breath breathy brede breed breeks bregma breve brevity brewer brewpub bribery brickle bricole bridge bridoon briefer briery brigand brill brimful brindle bringer brio bris bristle britska broach broadax broch brogan broil broken bromal bromide bromism bronco brooch broody brose brother brow browse brucine bruise bruit brume brunt brushy brutal brutify btry bubble buboes buck buckeye buckler buckram bucolic buddhi buddy budgie bueno buffer buffoon bugbane bugged bugging bugler buhr buildup bulb bulbous bulge bulgy bulk bull bullate bullet bullock bulrush bumbag bumboat bummalo bummest bumper bumpy bunco bundle bungee bunion bunkum bunting buoyage burble burden bureau burg burgeon burgh burghs burgoo burier burka burlap burn burnet burnt burrito burry bursar burse burton busboy busgirl bushido bushman bushwa busily buskin busmen bustard bustle butane butcher butler butt butter buttock butut buxom buyout buzzer bwana byline bypaths byrnie byte cabal cabbage cabbing cabezon cable cabmen cacao cachou cackler cacti cadaver caddish cadence cadenza cadger cadmium caeoma cafe caftan cagey cagily cahoot caird caitiff cajoler cake calash calcic calcite caldera caliber calico caliph calk callant caller callow calomel calotte calque calumet calve calypso camail cambial cambrel camel cameral camlet camphor campion campy canape canasta cancel candela candida candor canella canikin canna cannery cannoli cannot canoe canonic canso cantata canthi cantle canton cants canula canyon capable capelin capias capitol caplin caporal capper caprine capsize capt captive capuche carabao carafe caravan carbarn carbon carcass cardiac cardio careen carer carfare carhop carina cariole carjack carl carman carnal carny carol carom carp carpark carpet carport carrel carrot carryon cartage carter cartoon carven carving casaba case cased caseose casern cashed casing casket cassia cast casting castor casuist catalpa catboat catcher catechu cateran catfish cathead catkin catmint catspaw cattalo cattily cattle caucus caudad caudex caul caulk causal causer cautery cavalla caveat cavern cavie caving cavy cease cecity cedar cedi ceil celadon celesta cella cello celom cembali cenacle censor cent centaur centime cento central cents ceorl cerate cereal cereus cerise cermet cert certify cervine cesium cesspit cestoid cetane chacma chador chafe chaffy chair chalet chalky challis chalutz chamber champ chancel change channel chanter chantry chap chapeau chapman chappie char chare charged chariot charlie charnel charr charter chaser chasse chaste chateau chatter chayote cheapen cheater checker cheddar cheek cheer cheery cheetah chelate chemise chemmy cherish chert chervil chesty chetrum chevre chew chewy chge chiasma chicane chicken chicory chief chignon child chiliad chiller chime chimere chin chinchy chino chintz chip chippie chirk chirpy chisel chiton chive chloral chock choke choler choline chon chooser chop chopper chorale chore chorizo chorus chou choughs chrism chrome chromyl chronon chuck chufa chug chukar chukker chummy chunk chuppah churl churr chutney chylous chyron cicada cicero cigar ciliate cimex cinder cineast cinque cipolin circlet circusy cirrate cirrose cisco cist cite citify citral citrin citrus city civics civvies clack cladism claimer clamber clammer clamp clangor clapped clares clarino clarkia clash class classy clausal clave clavier clay clayish clean cleanse cleat cleek clem cleome cleric clevis cliche client clii climb clime cling clinic clip clipper clit cloacae cloche cloddy cloggy clomp clone clop close closing cloth clotted clouded clout cloven cloy clubbed clubman clump clung clunky cluster clvi clxii clxvi clyster coact coaming coaster coated coating coaxial cobber cobia cobra coca cocci coccyx cocoa coda coddle coder codger codify codon coerce coexist coffer cogency cognate cohabit cohere cohosh coif coil coiner coition cola cole coley colicky collage collat colleen collide collins collop colly colon colonic colored colt column colza comake comb combed combo come comedy comfit comfrey comical comity command commie commode commune comp company compass compere complex compo compose compute conatus concede concern concha concoct concuss condo condor conduit coneys confer confirm confute congeal congii congou conidia conium conman connect conquer consign constr consult contact conte content contort control convect convent convey convoy cook cookery cookout coolant coolish coomb coopery cootie copalm copepod coping copper copra copter copy copyist coquito coranto corbel cordage cordial cordon corf corium corker corn corneal cornet cornice cornu corody coronal corp corpse corrade correct corrie corrupt corse cortex corvine cosec cosher cosine cosmos cossack costa costard costly cote cotidal cottage cottier coucal cough couldst couloir council count country coupe couplet courier courser cousin couth couvade cover covey coward cowbind cower cowhand cowherd cowl cowman cowpea cowrie cowslip coxcomb coyote cozen craal crabber cracker cradle crag cram crammed crampon cranial crankle cranny crapper craps crash cratch craton crave craw crawler crayola crazily creak creamer create creche credo creel creepie creese crenate creosol crept cresset cretin crewel crib cribber cricket crikey crimmer crimpy cringe crinkle crinoid criollo crises crispy crit croak crochet crocus crone crook crooner cropper crosier crossly crouch crouse crow crowded cruces cruck crude cruelty crufty cruiser crumble crummy crumple crunode crusade crush crustal crutch crybaby cryonic cryst cubage cubeb cubical cubism cubital cuckoo cuddly cudweed cuirass cuke culex cull cully culpa cultch cultism cultus cumber cumming cumulus cunning cupful cuppa cupric cuprum curacy curare curb curcuma curdy curer curfew curial curio curium curlew currant curry cursive curt curtal curtsy curved cusec cushy cuspate cussed custom cutaway cute cuticle cutis cutlery cutout cuttle cutwork cuvette cyanic cyanite cycad cycling cyclone cylix cymar cymene cynic cypsela cystine czar czarina dabbed dabbing dabster dacoit dada daddy daemon daffy dagger dagoba dahlia daily daimyo dais dale dally damaged damar dammar dammit damnify damped dampish damson dancing dandle danger danio danseur dapple darer darg dariole darkie darky darned dart dasheen dashiki dastard datary date dateset datum daube daunt davit dawn daycare daystar dazed dded dead deadly deaf dealer dean dearest deary deaves debate debauch debris debus decaf decanal decapod deceit decent deciare decided decimal decl decline decor decree decrial decury deduce deem deer defame defect deffer defiant define deflate deform defrock defy degree dehisce deicide deiform deil deity dekko delay delft delict dell deltoid deluge delver deme demigod demise demode demote demure dengue denier denom density dental dentin denture deodand depict deploy deposal deprave depth deputy dereism derma dermoid derry descant descry desire desk desmid despair despond destiny detach detent deterge detox deuce develop deviate devious devise devoice devolve devour dewclaw dewlap dextrad dextran dharana dhobi dhow diabase diadem dial dialing dialyze diamond diarchy diaster diazo dibble dicast dices diciest dicta dictum diddly didoes diesel dietary diff digamma digged dight digital dignity dike dilator dildoes dilly diluted dimity dimmest dimorph dimwit dine dinette dinge dingle dingus dinky dinning diode diorama dioxin diplex dipnoan dipole dipping diptych direct dirham dirt disable discern discord disdain dish dishrag disk dismal dispart dispose disrupt dissent disses distaff distich ditch ditsy ditty diva diver diverse divide divine divisor divulge dixie dizzy dlvy dobbin dobla docent dockage dodder dodge dodgy doer doff doge dogged dogging doggone dogleg dogma dogvane doing dole dollar dolly dolor doltish domaine dominie donate donee dongle donna donnish donuts doodahs doolie doorman doorway dope dopier doping dorado dorm dormice dorp dorser dory dosh dossal dotage dote dotted dottle doubled doubt douceur dough doughy douras dove dovish dowdy dowery down dowry doxy doze dozy drabbet drachma draftee drafty dragger dragnet drain dram drastic draw drawee drawl drayage dream dreamy dredge dreg dreidel drench dressy driblet drifter driller drip drippy driven drizzle droid drolly drongo droopy dropout dropsy dross drove drowse drubbed drug druggie druidic drummed drunk druse dryish drywall dualism duarchy dubbin dubiety ducal duchess duckpin ductile dudeen duel duello duenna duffel dugout dukedom dulia dulled dulosis duly dumbo dump dumpy dung dunk dunned dunning dunno duodena duotone dupery duplex durably durbar durian duro durum dust dustily dustpan dutch duty duvet dwarf dweller dyad dybbuk dyeline dying dynamic dynasty dyspnea each eaglet earbud earflap earlap earless earmark earned earplug earth earths earwig easeful easing easy eaten eave ebonize eccl ecdysis ecesis echinus echoic eclair eclogue ecology ecotone ecru ectopia eczema edaphic eddy edger edgy edifice edify edition educate eellike eerie efface effete efflux egad eggcup egoism egotism egress eider eidolon eight eighty eirenic ejecta eland elastic elated elder elected elegant elegit elem elev elevens elfish elflock elision elitist elodea else elusive eluvium elvish email embank embassy ember embody embolus emboss embowel embroil embryol emend emerita emesis emigre emirate emitted emmet emotion empathy empire emplane empress emptily empyema enable enactor enate encase enchase enclave encode encrust encyst endemic endive endmost endorse endplay endure enemy enface enforce engager engird engobe engr engrain engross enigma enjoy enlist enmity ennoble enology enounce enqueue enrobe ensign ensnare ensure entail enter enteric entice entity entomol entrain entrap entropy entwine envious envoy enwind enzyme eolith eonian epact eparchy epergne ephebe ephor epical epicene epigeal epigram epistle epithet epizoic epochal eponym epos equable equate equine equites erase erbium erector erenow ergodic eristic erne erosion erotica errant erratic error erst erugo escape eschar escolar escribe escudo esparto esprit essay essence esteem estop estray estriol estrum etagere etch eternal ethane ether ethical ethnic ethyl etude eucaine eugenic eulogia eunuch euphroe euro evacuee evangel evasive event evertor evict evident evince evolute ewer exactor examine exarate excel excess excise exciter excl exclude excuse exeat exedra exempt exert exhaust exhume exilic exist exodus exotic expanse expel expert expired explant exploit export expound exscind extant extern extol extra extreme exude exurban eyas eyebrow eyehole eyeless eyelid eyespot eyra fable face facies fact factoid factual faculty faddy fadge faerie fail failure faint fairish faith fajita faker falafel falcon fallacy fallout falsie falter famine famulus fancier fandom fanfare fanjet fanny fantasm fantom faquir faraway farceur fard farina farmer farrago fart fascia fascist fashion fatal fateful fathom fatless fatso fatten fattest fatuity faucal faugh faun fauve faux favorer fawn faze fealty fearing feat feature feces feck fecund feeble feedbag feedlot feeling feign feisty feline fellah fellow felonry felt feme femur fencer fend fennec feoff ferbam ferine ferment fermium fernery ferret ferrous fertile fervent fescue festal festoon fetal fete fetish fetter feuar feudist fezzes fiance fiasco fibber fibril fibroin fibster fibular fickle fico fictive fiddler fidge fief fielded fierce fiery fifer fifths fighter figure fila filbert filer filial filings filler fillip filmdom filo filter filthy fimbria finale finch finding finery finfoot finical finis fink fino fire firebug firefly firer firm first fisc fisher fishgig fishnet fission fistful fistula fitly fitted fitting fixate fixings fizgig fizzle fjord flaccid flag flaggy flagon flak flakily flam flame flange flannel flapper flash flask flat flatlet flatter flatus flaunty flavone flaw flay fleabag fleck fledgy fleecer fleet fleshly fleuron flex flexing flexure flicker flighty fling flip flippy flirty flite flivver floaty flock flog flong floozy flopped flor floret florist floss flotsam flour flout flowage flowery flub fluency fluffy fluky flump flunk fluoric fluster flutist fluvial flyaway flyboat flybys flyman flyte foal fobbed focus foehn fogbow fogged foggy fogyish foilist foist folder foliage foliate folio folium folksy follow fond fondue food fool foot footie footman footsie foozle fora forager forb forbid forby forceps fordone foredo foreign foreman forerun forest forfeit forgave forgery forgive forgoer forgot forkful formal formate former formyl forsook forte fortune forward forworn fossick fought foumart founded fount fourth foveola foxhole foxtail foyer fractal frag frailty framed frank frappe fraught frazzle freaky free freeing freesia freezer frena frenum fresco freshen fret fretted friar fridge frig fright frijol fringe frisk frisson fritter frize frizzy frog frogman from front frore frosty frothy frown frowzy frug fruiter frumpy fubsy fucoid fudge fueler fugato fuguist fulfill full fully fulvous fume functor funded funeral fungi fungous funk funnel funnily furan furcula furl furn furor furring further furze fusain fusebox fusil fussily fustian fusty futon future fuzzily fylfot gabber gabby gabion gaby gadding gadget gadroon gaffe gagged gaggle gahnite gain gainful gait galah gale galere galipot galleon gallfly galliot gallon gallop galoot galosh gamb gambado gambit gamboge game gametic gamine gammer gamone gamy ganef gangrel gangway ganof gantry gappy garbage garboil garden gargle garlic garnet garret garvey gash gasket gasman gasp gasses gastric gateau gather gator gaud gaudy gaunt gauss gauzy gavel gawd gawkily gayness gazelle gazump gearbox geddit geeky geezer gelcap gelid gemma gemmule gemsbok gene general genes genetic genic genip genit genius genoa genomic gent gentian gently genuine geode geoid geom georgic gerent german gerund gestapo getaway getup geyser ghastly ghee ghost ghyll gibber gibbous giblet giddy gigabit giggle gigolo gilbert gilding gillie gimbal gimble gimmal gimp gingery gingiva ginned ginseng giraffe girder girlish girosol girths gite given gizzard glaceed glacis gladder glair glam gland glare glary glaze glazing glean glede gleeman glenoid gliadin glibber gliding glimpse glisten glitchy glitzy glob globate globoid glom gloomy glorify glossa glottal glove glower glucose gluier glume glut gluten glutton glycol glyphs gnarly gnathic gnocchi gnomish gnosis goal goat gobang gobbing gobioid gobo goddess godless godly godsend godwit gofer goggles going goldarn golem golfer gomuti gonadic goner goniff gonzo goodbye goodly goody goofily googly gooiest goop gopak gore gorget gorily gorse goshawk gosport gossoon goths gotten gouger gourd gout govt gown grab grabble grace grad graded gradin graft grail gram gramps granary grandee grange granola granter graphic grappa grasp grate gratin graupel graven gravure grayish grazier greasy grebe greedy greet greige gremlin grepped greyhen grid gride griever griffon grigri grilse grime grimy grinder grinner griper grippy grison grit grits gritty grizzly grocer groggy grok groom groovy groper grosz grotto grouchy grouper grouser grove grow growl grownup grub grubby gruel grum grume grumous grunge grunt guan guanine guarani guarder guayule gudgeon guereza guest guggle guided guild guilt guimpe guise gulag gules gullet gulper gumboil gumdrop gumming gummy gumwood gunge gunky gunmen gunner gunning gunsel gunter guppy gurglet guru gushily gushy gust gusty gutsy gutted guttle guyot gymnast gynecic gypping gypsy gyrator gyron gyrus haar habit hacek hackbut hackie hackle hacksaw hadith haeres hafnium hagfish haggish hagride haiku haircut hairpin hajes hajji haku halberd half halibut halite hallahs hallow halm haloid halter halvah hamal hame hammer hammock hamster hanaper handbag handgun handled handout handsel hang hanger hangmen hank hansom hapless happen happy harass harden hardpan hare haricot harlot harmed harness harpoon harrow harshen hartal hashish hasp hassle hastate hastily hatbox hatchel hateful hatred hatter haugh haulage haulm haunter have havoc hawkish hawser haymow hayride haywire haze hazily hazy header headman headset heal health heap hearer hearsay hearten hearty heater heather heating heaven heavily hebetic heckler hector hedge heed heehaw heft hegira heifer heir heist helices helium hellbox hellish helluva helot helper helve hematin hemin hemmed hemoid henbane henge henpeck heparin hepper heptane herb herbal herder hereat herein heresy heriot herm hernia hero heroics heroism herp herself hessite heths hewer hexane hexone hexyl hiatal hiccup hickory hide hideout hieing high highs hijab hiker hill hilltop hilum hinder hinny hipbath hipness hippest hippo hipster hirer hispid histoid hitch hitter hiya hoard hoarily hoatzin hobbit hobby hobo hocus hodmen hoedown hogan hogged hoggish hogwash hoiden hokey hokku hold holding hole holily holler hollow holmic holp holt hombre homeboy homey homily homo hone honest hong honky honoree hood hoodoo hook hookahs hooky hoopoe hooter hope hophead hopper hopsack hora horary horizon horn horol horror horsier horst hose hosp hostage hostile hotbox hotfoot hotlink hotpot hotspur hottest hough houri housing hover howdah however howlet hubbub hubris huffily huge hugging hulk huller humble humbug humeri humid hummer hummock humoral humphs hunch hunger hunker hunter hurdle hurds hurley hurrahs hurst hurtle hushaby huskily hussar hustler huzzah hyaline hybrid hydra hydria hydro hydrops hyena hying hymenal hymnist hype hyphae hypo hyrax iamb iambus ibid iceberg icecap icemen icepick icicle icing iconic idea ideatum ides idiom idle idolism idolum iffy ignite ignore ikebana ileac ileum ilia illegal illogic illust imagine imago imam imbibe imbue imit immerge immix immure impair impanel impaste impearl impel imperil impi impious implant implode import impost impresa imprint impulse impute inanity inboard incant incest incise incl incr incudes incurs incuse indef indexer indicia indign indite indoxyl induce indult indwell inert infamy infanta infarct infer infidel inflame inflict infra infuser ingenue ingle ingraft ingress inhabit inhere inhuman init initio injured inkhorn inkwell inline inmesh innate innerve inocula inquiry inseam inside insipid insole inst instant instead insular insure intact intend inter interj intima intro intuit inure invader invent invest invited involve ioctl iodide iodize ionic ionizer ionone ipomea irate irides iridize irksome ironic irony irrupt ischia isle isobar isogamy isoline isopod isotope issei issued istle italics item itself ixia izard jabber jabot jacinth jackass jackleg jaconet jaded jaeger jaggy jailer jalopy jammed jammy jangle jangly jape jargon jarring jasper jaunty jawbone jaybird jaywalk jazzman jealous jebel jeering jehu jejune jell jello jemmy jerboa jerkily jerreed jess jesting jetsam jetton jeweler jezebel jibbing jiffy jigger jiggle jihad jilt jingle jingoes jinni jitter jiva jivey jobbed jobbing jockey jocular joey jogging john joinder joint jojoba jokey jokily jollily jolt jolty jornada josher jota jotting jouncy journo jouster jowly joyless joyrode jube judge judoka jugful jugging juggler jugum juicily juju jukebox jumbo jump jumpy jungly junk junkie jupon jurat jurisp juror jurymen juster justle jutting kaboom kaddish kafir kaiak kain kaka kale kalian kalmia kalpak kame kamseen kanji kaolin kaphs kaput karat karma karst kasha kauri kayo kebab kedge keel keen keeping keitloa kelp kelt kendo kenning kenosis kepi keratin kermis kernel kersey ketchup ketone ketosis keycard keypad keyword khamsin kharif khedive kibble kibe kiblah kicker kidded kidding kidnap kief killer killjoy kilobit kilter kina kinda kindred kinetic king kinglet kinin kinky kinsman kipped kirkman kirsch kishke kissed kist kith kitschy kitting kiva klatch klong kluge knack knapped knavery knead knee kneel knell knicker knish knitter knobbed knock knoll knotted know known knurl kobo kohl kokanee kolo kook koph koruna koumis kraft kraut krill krona kronur kruller kudo kudzu kumiss kumquat kurbash kvass kwanza kyat laager labeled labial labile labor labroid laches laconic lactam lactate lactic lacuna lacunar ladder lade ladino ladybug lager lagged lagoon laicize lair lake laky lambada lambent lame lamia laminal lamming lampion lanai lancer land landman lang languid laniary lanky lanose lantern lapdog lapin lapping lapsus larceny larder lares largess lari lark larum larval lascar lash lassie last latchet lately lateral lath lathery lathy latices latke latte lattice laughs launder lava lavash lavish lawless lawn laxity layer layman layout layup lazily leach leader leaflet leak leal leap leapt learner leash leave lech lect lector ledge leek leering leeward leftism legacy legatee legend legged leghorn legion legless legroom legwork leisure lemma lemming lempira lend lengths lenis lens lentigo lento leopard leporid leprous lepton less lesson letdown letter letup leucoma levator leveler levier levy lewis lexicog liable liana libber libeler liberty libra lice lichen licking lidless lief lierne lifer lifter ligand light lighter lignin ligula likably likely likker lilo limb limbic lime limey limited limo limpid limy linden lineage lineate linemen linens ling linger lingua lining linkboy linkup lino linsang lintel lion lipase lipoid lippy liquefy liquid lire lisp list listel litany lite lithe lithic lithoid litotes liturgy lively livery livre llano load loaf loamy loath loathly lobate lobbing lobbyer lobo lobworm locate loci lockbox locket lockout loco locule locus loden lodging loftily logbook logged logging logic logjam logon logway loin loll lolly lonely longan longer looby look lookup loon loop loose loot lope lopping loran lore lorica loris lory loser lost lotic lotto louche lough lounge loupe lousily loutish lovably loved lover lowborn lowbrow lowery lowlife loyal lozenge luau lubra luce lucerne luck lucre lues luffa lugeing lugger lugsail lullaby lumbar lumenal lummox lumpily lunacy lunatic lunette lunge lunk lunule lupus lurdan lurex lurk lust lustily lustrum luteal luthern luxe lwei lxix lyceum lying lynch lyrate lyric lyrist lysine lytic macaco mace machine machree macle macron madam madden madding madmen madrasa madrone madwort maffick mafioso maggot magic magmata magneto magnon maguey mahout maiden maihem mailbox maillot mailmen maintop major makeup mako malaise male malice malines mallard mallet malm maloti malted malty mama mamelon mammal mammon mana manager manat mandate mandrel manful manger mango manhole mania manikin manille manitou manlike manna manning manor mansard manta mantel mantis mantrap manual manure mapped maquis marabou maraud marc marcher marg margent marimba mariner marital marked markhor markkaa marlin marmite marplot marquee married marrow marshal marten martin martyr masc mascle maser mashie mask masonic mass massif massy master mastiff match matchup matey matin matins matrix matter mattoid matzoh maudlin mauler maunder mauve mavis maxi maxima maximum maybe mayhap mayor maypole mazard mazurka mdse meadowy mealie meander meaning meas measure meatman meaty medal medevac medial mediant medical medius medulla meed meet mega megaron megilp meiny meiotic melanic melee melisma melodic meloid meltage melting meme memo menace mended mene menhir menisci mensch menthol menu mercury merge merino merle mermaid meronym mesa mesclun meshuga mesne mess messily mestiza metage metaph meter meths metic metis metopic metrist mewl mezuzah miasma mica micelle micro midair middle midget midiron midline midrash midship midterm midweek mien might migrant mikado mikva mikvos milady mildew mile milf milieu militia milker milksop millage miller milline millrun milreis mime mimetic mimosa mincer minded mine mingily mingy minibus minify minimal mining minivan mink minor mint minty minus minx miosis mirage mirk mirth misally miscast misdate misdeem misdo miser misfire misgave mishear mislead mismate misplay miss missend mission missus mistake mistook mistype mite mitis mitotic mitt mixed mize mkay moaner mobbing mobster mock mocking modding modeler moderne modicum modiste moduli modulus mogul moidore moire mojo molal molded moldy molest mollify molt moment mommy monadic monas money mongo mongrel monism monk monkish monocot monomer monster monte monthly moocher moody moonlit moor moorhen moot moper mopiest mopper mora morale morbid mordant moreen morello morgue morocco morose morphs morrow mort mortify mosaic mosque most motet moths motif motive motmot mottle moue moulin mounted mounts mourner mousse mouths movable moved moving moxie much mucky mucosa mucro muddily mudfish mudflow mudpack muesli muffin mufti mugger muggle mugwump mulatto mulct mulish mullah mullet mullite multure mumbly mummery mump munchie muntin murage mure murices murkily murmur murre muscat muscly museum music musjid muskeg muskox muslin mussily mustang muster mutably mutate mutiny mutter mutual muzak muzzily myalgia mycelia mycoses myeline myiasis myopia myotome myrrh mystery myth mythify myxoma nabbing nacho naevi nagana nagging nagware nail naivete naker named nankeen nanobot napalm napery napless nappy narcose nares nark narrow nary nascent nasty natator nation natron natty naught nausea nautch nave navvy neap nearish neath nebula nebular necktie need needle neglect negus neither nelly nemeses neolith neonate neper neral nereid nerve nervine ness netball netsuke netting network neuroma neut neutron nevus newel newness newsman newt nexus niacin niblick niche nicker nide niece niffy nifty niggaz niggler nightie nilgai nimbly nimiety ninepin ninja ninth niobium nipped nipple nisei niter nitpick nitride nitrite nitrous nival nobby nock nocuous nodded noddy nodical nodule noes noggin noil noisily nolo nomadic nombril nomism nonagon nonce none nonet nonfood nonplus nonskid nonsuit noodle nooky noonday noplace norland north nosebag nosher nostril notable notary note nothing notify notwork noun nous novae novelty novice nowise noyade nubbin nubby nuclei nucleon nude nudist nudnik nuke nullity number numbles numeric nummary nuncle nuptial nursery nutcase nutmeat nutpick nutter nutty nuzzler nylghau nymph nymphet oafish oarfish oarsmen oast oaths obdt obeahs obelize obese obeyer objet oblige obligor obloquy oboli obovoid obscure obsess obtect obtund obvert ocarina occlude occupy oceanic ocher ochrea ocreate octal octant octet octopus ocular oculus oddment odea odious odorous odyssey oersted offal offend offered office offish offload offside ogdoad ogival ogler ogress oidium oilcup oilman oilskin okapi oldie oldster olefin oleo olid olive ology omasum omelet omicron omitted onanism onboard oneness onetime online onshore onstage onus oocyte oogonia oolitic oomph oosperm ooze opah opaline opcode opener operand operon opiate opioid oppidan oppress opsonin optics optime opulent oquassa orality orangy oration orbit orca orchard ordain ordered ordinal ordo oread organ organon orgeat oriel orig origin orison ormolu ornis orphan orrery oryx oscular osmic osmium osmotic ossein ossific osteal ostiary ostler ostosis otalgia otiose otolith ottava ottoman ought ouphe ousel outage outbox outcrop outdate outdoes outdraw outface outfit outfox outgrew outhaul outlaid outlaw outlet outline outman outplay outpour outrace outrank outroar outrush outsell outside outsold outstay outtalk outwait outwash outwit outwork ouzel ovarian ovation overact overarm overbid overdid overdue overfed overlap overly overran oversea overset overtax oviduct ovoid ovular ovum owned oxalic oxazine oxcart oxidant oxide oxime oxygen oyer oyster ozonide pabulum pacey pacific package pact padauk padding paddock padnag paean paeony pageant pageful paginal pail painful painter paired paisano pajamas palais palate palazzo paletot palikar pall pallid palm palmary palmtop palpate paltry pampas panacea panama pandect pandit pane panful panic panne panoply pant pantie panto papa papal paperer papism pappose paprika papule para parader paragon paraph parcel pardner pare parer paretic parfait pariahs paring park parking parkway parley parodic parole parotic parr parsley part partan partite partner partway parve pascal pash pashm passade passe passim passive past pastel pastil pastis pastry pataca pate patent pathol pathway patin patio patriot patroon patten patting paunch pause pavane pavid pavlova pawpaw payday payer paynim payola payslip payware peachy peag peaky peanut pearly peasant peaty pebble peccant peck pecten pectize pedalo peddle pedicel peek peeler peep peepul peeress peevish pegged peke pelagic pelican pellet pelorus pelt peltry penal penates pencil pendent penile penmen penname penne penny pension pentad pentose penult peon people pepped pepping peptic peptone percent percuss perdure perfidy perfuse peri perigee perinea perish perjure perkily perm perpend perry person pert peruke peruse pervert pesewa peso pester pesty petasus petiole petrel petrol petter pettish pewee peyote phage phalli phantom pharynx phasis phellem phenom phew philol philter phiz phloem phobic phoenix phone phonics phonon phot photog phrasal phrenic phyle phys physio pianism pianola pibgorn picador pice pickax pickle picky picrate picul piddock piece pierce pietism piffle pigfish piggin piggy pigment pigpen pigtail pike piker pile pileous pileus pili pillage pillion pillow pilose pilpul pimp pinata pinch pinery piney pinfold pinhead piniest pink pinkish pinnace pinning pinole pint pintle pinwork pinyin piosity pipe pipette pipit pippin pique piragua pirate pirog piscary pish piso pistol pita pitch piteous pithead piths pitiful pitsaw pitting pitying pixel pizza placard placebo placer placket plagal plaice plaint planar planet plank plant planter plash plasma plasmin plastic plate platen platoon platy play playboy playful playpen plea pleader pleased plebby pledge pleiad plenish pleopod pleura pleuron pliable pliant plicate plinth plod plodder plopped plot plover plowed ploy plug plugola plumage plumbed plumbum plummet plump plunder plunk plus plushy plywood poacher pock poco podcast poddy podite poesy poetic pogey pogonia poilu pointer poised poison pokey polacca polder poleaxe polenta policy polis polite polka pollard polling poly polyp pomace pomatum pomfret pomp pompous poncho ponder pongee poniard pontiff pony poodle pooh pool poor pope popery popish popover popper popple popup pore porism porkpie port portend portico portray posed posh poss posset post postbag postdoc postfix postman posture potable potash poteen potent potheen pothole potion potman potpie potted potting potty pouffe poultry pound pour pouting powder powwow praise pram prancer prank prate prau praxis preach prebake prebook precede precis precool predawn preemie pref prefect preform preheat prelect prem premier premix prepaid prepend prepped prequel presage preside press pressie presume preteen preterm pretor prevail previze prewash prezzie priced prick pricket pride prig primal prime primine primo primula prink printer priory prison priv privet privy proa probe procarp proctor prodigy proem proffer profuse program prolate proline promise prompt pronto propane propend prophet propmen prosaic prosody protean protein protium prov proven provoke prowess proximo prudent prune prurigo psalm pseudo psia psych psycho psychs ptisan ptyalin pubic public puce pucker pudding pudenda pueblo puffer puffy puisne pula pull pulley pulp pulque pulse pummel pumpkin punchy pungent punish punkah punned punning punter pupae pupil pupping purdah purge purine puritan purlieu purple purpura purree purser pursuit purvey pusher pushy pustule putrefy putsch puttee putto puzzle pygmean pylon pylorus pyralid pyre pyrexia pyritic pyrope pyrrhic pyxie qibla qiviut quack quadric quagga quai quake qualia qualm quango quantic quarrel quartan quartic quasar quass quatre quay queen quell quern quest quetzal quibble quick quid quieten quill quilt quinary quine quinol quinsy quintan quintic quipped quire quirt quitter quiver quizzed quod quondam quot quotha rabbet rabbit rabid raceme raceway racily racist rackety radar radial radiate radices radio radius radon raffish rafter raga ragga ragging raglan ragtag ragweed raider railer raiment rainout raised rajah rake rale rally rambler ramify rammer ramose rampant ramtil rancher rancid randan ranee ranger ranket ransack ranter rapier rapist rappel rapping raptor rarebit rasbora rasher raspy ratafia ratbag rated ratfink ratify ration ratline rattan ratting rattler rattrap raunchy ravages ravelin ravin ravioli rawness raze razz reached readily ready realgar reality realty reannex rear reave rebato rebel reboant rebozo recap receive recept recital reclaim recluse recon recount rect rectify rectory rectus recusal recycle redbird redcap redden redfin redline redo redound redress redtop reducer redwing reecho reef reek reeler refer reffing refilm refiner refl reflex reflow refound refresh refugee refutal regain regard regear regex regild region regnal regrate regrind regular rehab rehi reign reinter rejoice relater relay reliant relict reline relish relume remand remex remit remnant remorse removed rend reneger renewed rennin rental renter reopen repaint repaper repeat repine replevy report repress reprove repugn requiem reread rescind rescuer reseaux resend reshape residua resin resold resound respect respond restage restive result retablo retard retd retene reticle retinol retort retrad retro retting retuse reveler reverb revers revert reviler revised revive revoke revolve revving rewash rewrite rhea rhesus rhetor rhinal rhizome rhomb rhonchi rhyme rhythm rialto riata ribband ribbing ribose ricer rickets ricotta rictus riddle rider riding rife rifle rifling rigger right rigor rill rime rimming rimrock ring ringer ringlet riot riotous ripely ripieno ripped ripple ripply riptide riser risibly riskily risque ritard ritzily rivage rivalry rivet rivulet road roadie roamer roan roaring robalo robber robbing robinia robot rochet rocker rockoon rode roebuck roguery roily roll roller rollway romance romper rondeau rondure roofer rooftop rookery room roomy rooster rootkit roper roque rosary rosebay rosette rosiny rosy rotate rotgut rotor rotten rotund rouge roughs rounce roundel rouse rout routine rover rowdily rower royal rubbed rubbing rubble rube rubeola rubric ruck rudd ruddle ruddy rueful ruffle rufous rugger rugrat rule rumal rumble ruminal rummest rump runaway rundown runic runlet running runt runty rupiah rural rusher russet rust rustle ruth rutile ruttish sabbath sable sabra sacculi sack sackful sacral sacrist sadder saddler sadhu sadist safe saffron sagged sago sahuaro saiga sailor saintly salaam salade sale salient saline sallet salmi salon salpa salsify saltbox saltily saltire salty salve salvo sambar samekh samiel samosa sampan samsara sand sandbar sandfly sandlot sandpit sang sanies sanjak sansei saphead sapiens sapling sapota sapper sappy saran sarcoid sard sarge sarnie sartor sashay sassaby satang satchel satem satiety satiny satiric satrap satyric saucily sauger saurel sausage savage savant save saver savior savoy sawdust sawmill saxhorn sayyid scabble scad scalade scald scalene scallop scalpel scam scamp scan scanned scanter scape scar scare scarily scarper scary scathed scatty scene scenic scepter scheme schism schlep schmeer schmuck schnoz schorl sciatic scion sclaff scoff scolex scoop scooter scopula scorer scorify scorper scotchs scourer scout scrag scrap scratch scrawny scree screen scribal scrim scrip scrog scroop scrotum scrubby scrum scrumpy scuba scudo scull sculpin scumbag scummy scurf scurry scuta scutch scuttle scyphi seabed seafood seagull sealant seaman seance search seaside seawall seaway sebum secede seclude secret sectary secular secured sedate sedgy sedum seeded seedpod seek seem seen seepage seesaw segno seiner seismic seizin selah self selfish sellout selvage sememe seminal senary send sender senega senior sennet senora sense sensual sentimo sepal seppuku sept septate septime seqq sequent sequoia seraphs serena serfdom seriate series serine sermon serous serpigo serum serve service sesame sestet seta setose setter settler setup seventy severe sewer sewn sexist sext sextant sexual sfumato shackle shade shading shadowy shaft shaggy shake shakeup shakoes shale shallop shalom shaman shammed shamus shanny shape shard sharer shark sharper shatter shaven shaw shawm shear sheathe shebang shedder sheep sheikh sheila shell shelly shelve sherbet sherry shew shield shifty shill shimmer shindig shiner shinned ship shipped shipway shirker shirty shivah shivery shmo shoal shock shoddy shoeing shone shool shop shopper shore shorten shote should shove showbiz showily showmen showoff shred shriek shrike shrimp shrive shroff shrubby shrunk shucks shul shunt shuteye shutter shyest shyness siamang sibyl sick sicken sickle sickout sidearm sidecar sideway siege sierra sieve sifter sight sightly sigma signage signer signor signori sike silence silent silica silicon silk sill silt silva silvern simar similar simmer simp simplex sine sinful singe single sinh sinker sinner sinuate siphon sipper sirdar sirenic sirrah sisal sister site sitting situate sixteen sixty sizar sizing skald skate skating skeet skellum skepful sketch skewer skid skidway skiff skill skim skimmia skin skinned skint skipped skirl skirt skitter skivvy skol skulk skunk skydive skylark skywalk slab slack slacks slaggy slake slammed slang slap slash slate slaty slavery slavish slayer sleaze sledded sleek sleeper sleety sleigh slender sleuths sliced slicker slider slime slimsy sling slip slippy slit sliver slobber slogan slop slopped slosh sloth slotter slough sloven slub sludgy slug sluice slumdog slummy slunk slurred slushy slype small smaragd smart smarty smashup smear smectic smelly smew smile smirch smite smithy smog smoke smoking smolder smoochy smooths smriti smug smuggle smutch snack snag snail snaky snapper snarf snarky snarly snath sneaker sneer snicker sniff sniffle sniggle sniper snippy snitch snobby snood snoop snoopy snooze snorkel snot snow snowmen snubbed snuffer snug snuggle soaking soapily soaring sobbed socage social sock socle sodded sodium sofa soft soften soggy soil soilure soke solan solar solder soldo solemn solidi soloist solubly solutes solvent somatic someday someway sonants sonde songful sonny sooth soother sophism sopped soppy sorb sorcery sordini sore sori sororal sorrily sort sorter sotted souffle soughs soul sounder soupy sourish soutane soviet sower soymilk spacer spacier spadix spake spambot span spandex spangly spanned spare sparing sparky sparrow spasm spat spathic spatter spawn speaker special specif speck specter sped speeder speiss speller spend speos spermic sphene sphery spidery spiffy spiky spin spinal spine spinner spinose spiny spire spirit spiry spital spitter spiv splat spleeny splicer splint splodge splotch spoiled spoken sponger sponson spook spoon spoor sport spot spotter spouse sprain sprawl sprayer sprig springy sprite sprout spruik spud spumoni spumy spunky spurn spurt sputnik spyhole squad squall squama squash squaw squeaky squelch squidgy squinch squinty squirmy squishy stabbed stable stack stadium staffer stagger stagy stained stalag stalker stamen stammel stamp stanch standee stang stannum staph star starchy starer starlit start startup stash statant stately station stator status stave stead steal steamer stearic steel steepen steeve stele stemma stench stenos stentor stepmom stepson steric sternum stertor stetted stewpan sthenic stick stickup stiffen stile stilt sting stingo stinker stint stipend stir stirred stitch stoa stob stodge stoic stoker stolid stomach stone stonily stooge stoop stopgap stopper storage stork story stound stout stowage strait strange strath stratus stray stream strep stretto stria strick stridor strike string stripe stripy strobe stroll strophe strove stroy strum strut stubble stucco studded studier study stuffy stumer stun stunned stupa stupid stutter stylet stylist stylus styptic suable suave subadar subarid subbed subdeb subdue suberin subito subjoin submiss suborn subplot subsidy subsume subtext subtly suburb subvert subzero succor succumb suck sucrase suction sudor sudsy suety suffix sugary suint suited sukkah sulcus sulfate sulfur sulky sullied sultana summa summat summer summit sumo sunbath sunbelt sundae sundew sundown sunfast sunhat sunless sunnily sunroof sunspot suntrap sunward superb supp supple suppose supremo surah surd surer surface surfing surgeon surlily surname surra surtax surv survive suspect suss sutra svelte swabber swaddle swagged swain swam swampy swap swaraj swart swarthy swatch swaths sway swearer sweats sweeny sweeper swell swerve swig swim swine swinger swink swipple swish swivel swizz swoon sword swot swound syce sylph sylphs symbol sync synd synergy syngamy synodic synovia sypher syrinx sysop systole tabanid tabbed tabes tableau taboo tabret tacet tachyon tack tackily tacky tact tactile tadpole taffy tagged tagline tahr tailing tain taipan taken taker taking talaria tale taliped talker tall tallier tallith tally taluk tamarau tamasha tambour tamed tammy tamper tanager tang tangle tangy tanka tanker tannage tanner tannic tansy tanto tantrum taper tapioca tapis tappet taproot tardily targe tarmac taro tarp tarred tarsal tarsus tartar tarweed taskbar tassel taste tastily tatami tatted tatting tattoo taunt taupe tauten taverna taxa taxer taxing taxmen tazza teacake teacher teal tear tearily tease teashop teatime techie techs tedder tedium teeming teeny tegmen tektite teleg teleran telfer tell telly telson tempeh tempera tempo tempter tenace tench tender tenet tenge tennis tenor tenrec tensile tensor tenter tenuis tenuous tepee tepid terbia tercel terefah tergal term termor ternate terr terrain terret terrine terse tertian test testbed tester testily testudo tetanic tetchy teths tetrode text texting thalami thallus thane thar thaw theca theft their them thenar theol theory there therein thereto therme thermos thesis thetic thewy thicken thief thighs thin thingy thinker thiol thirst this thither thong thorite thorny thorp though thrash thread three thrice thrill thrive throb throne throw thru thrust thudded thuja thumb thunk thwack thymic thymus thyrsus tibia tibial ticker tickle tidbit tide tidings tiepin tiercel tiffin tighten tigress tilbury tiler tillage tilt timbale timbre timely timer timothy tincal tine tinfoil tinge tinhorn tinkly tinnily tinpot tintype tipcat tippet tipping tipsily tiptoe tire tissue titanic titfer tither titlark titles titrant tittle titular tmeses toady toaster toccata toddle tody toeclip toenail toffee tofu toggery togs toiler tokay tola told tollway tolu toluol tomb tombolo tome tomtit tonearm toner tonga tonight tonneau tontine took toolbox tooter toothy tootsy tope tophus topic topless topog topped topple topsoil torch tori torn torose torpor torquey torrent torsion tort tortoni tosh tossup tote tother tottery touch touchy toughie tour tourism tourney touzle towards tower towhee townee towrope toxemic toxoid trace trachea tracker trad trading tragedy tragus train trainer traitor tramcar tramp tramway tranche transit transp trapped trashy travail trawl treacle tread treas treated treble treeing trefoil trekked trellis tremolo trench trepan tress trews triacid triage trialed tribe trice trickle tricorn tried trifid triform trigger trike trilogy trimmer trine trio trip triple tripod tripos trippet trismus triter triumph trivia trivium trochal trod troika trollop trompe troop trope tropic tropism trotted trouble trounce trouser trow troy truce truckle truffle trull trumpet trunnel trust trusty truths tryout tryst ttys tubal tube tubful tubule tucker tuff tufty tugging tuition tulle tumbrel tummy tumuli tuna tuneful tunic tunnel tupelo turaco turbid turbo turdine turfman turgid turgor turn turnery turnkey turnout turret tush tussah tussis tussore tutored tutting tuxedo twain twas twee tweedy tweet twelfth twerk twice twig twilit twin twinge twinned twirler twister twitch twitter twofer tychism tylosis tympani type typhoid typhus typing typo tyrant udder ugly ukulele ullage ulnar ultima ululant umber umbrage umlaut unalike unaware unbid unbosom unbuild uncial unclean uncomic uncross uncut undergo undine undying uneasy unfair unfit unfunny ungodly unguent unhandy unholy unicorn unifier union unisex unite unitize unkempt unknown unlay unlink unlock unmeet unmoor unpack unpick unquiet unready unrest unrobe unroot unsafe unseen unshorn unstack unstick untidy untread untruth unusual unwed unwish upas upbraid upchuck updraft upfront upheld uphroe uplift upon upping upraise uprear upriver uprush upshot upstage upsurge upswept uptalk upthrow uptown upward uracil uranic uranyl urchin urease ureide ureter urge urial urinary urolith ursine urtexte usably used user usurer usury uterine utile utmost utter uveitis uxorial vacate vacuole vadose vagary vaginae vagrom vail vaivode valence valet valiant valise valor value valval valvule vamper vampy vandal vanilla vanned vanward vapor vara variate varied variole varlet varsity vary vase vasty vatting vault vaunt vedalia veejay veery vegetal veggie vehicle veinlet vela velate velites velour velvet venae venatic vendee veneer venial venison venous ventail ventral venue verb verbid verdant verdure verify verismo verite vermin vernier verse version versus vertigo verve very vesical vespid vest vestige vesture vetiver vetoes viable vial viator vibrant vibrio viced vicing victim victual video view viewy viking vilify village villi villus vine vinic vintage viol violent violin viper virelay virgate virile virtual visa viscera viscose vise vision visitor visual vital vitiate vitric vitriol vittles vivaria vixen vocab vocalic vodka voice voile volar volley voltage volubly voluted volva vomit votary vouch vowel voyeur vulgate vulpine vulvae vying wacke wacky waddle waders wadmal waffle waftage waged wagged waggish wagon wahine waif wailer wain waiter waive wakeful waldoes walker walking walkway wallah walleye wally waltz wame wand wangle wanna wanness wantad wanton warbler warder warez warily warlike warm warmish warned warpage warred warring warsle wartime wasabi washed washily washout washtub waspish wastage wastrel watcher watery wattle waver wavily waxwing waybill wayless wayworn weaken weald wealthy weapon wearied weasand weave webbed webcam webfoot weblog webworm wedding wedlock weedy weekday ween weensy weeper weever weft weighed weighty weirdie welcome welder well welsh welter wendigo were wert west wetback wetness wettest whack whaler whammed whap wharf whatnot wheat wheel wheeze whelm whenas where whereby whereon whet whetter which whidahs whiffle whilom whimper whine whingy whip whippet whir whirred whisker whisper whit whitey whitish whity whizzed whoa wholism whomp whooper whop whorish whoso whup whydahs wicked wickiup widen widow widths wieldy wienie wigged wiggler wiglet wiki wildcat wilily willed willies willowy wily wimpish wince windage winder windily windrow wine winglet wink winkle winnow winsome winy wiper wireman wiring wisdom wisent wishful wispy witch with wither without witling witted witting witty wizard woald wodge wold wolfram woman womb women wonder wont wooden woodmen woodsy woof wool woomera woozily wordage wordy workbag workman workout worktop worldly worn worry worship wort wotcha wouldst woven wraith wrap wraps wreak wreaths wrecker wrest wriggle wring wrinkly write writhe written wrote wrung wryneck wuss xanthic xciv xcvii xenia xeric xiphoid xvii xxix xylem xylol yacht yakka yammer yanqui yapped yappy yardarm yare yarrow yautia yawner yaws yeahs yearly yeasty yell yellowy yeoman yessed yeti yipe yippie yobbo yodeler yogh yogini yoke yonder yore younker youths yttria yucca yukked yulan yuppie ywis zaire zanily zapper zareba zazen zealous zebrass zemstvo zeniths zeolite zeroes zesty zibet zillion zincked zingaro zingy zipper zircon zizith zodiac zonal zoning zooid zoology zootomy zoster zydeco zygosis zymase zymosis".split(" ");
+  const WORDLIST_SET = new Set(WORDLIST);
+  const COMMON_PASSWORDS = new Set("000000 101010 111111 11111111 112233 121212 123123 1234 12345 123456 123456! 1234567 12345678 12345678! 123456789 1234567890 12345qwert 1234qwer 131313 1q2w3e 1q2w3e4r 1qaz2wsx 222222 333333 420420 444444 555555 654321 666666 696969 777777 7777777 888888 88888888 987654321 999999 aalii abash abbess abc123 abeam ablate abode abrade absurd abvolt acarus access accrue acetum acid acorn actin acuity adapt adduct adjt admin admin! admin123 admin1234 admin2024 admin2025 admin2026 admit adorer adust adware aegis aeron affine afield afraid agape ageism aggro agita agnate agorae ahchoo aiglet airily aisle alack albata alcove aleph alex algae alibi aliyah alkyne allium allyl aloha alpaca aludel amadou amanda amazed amazon ambry amid amiss amok ampule anabas anchor andrew anemic angel angel1 angle anilin anis anlace annoy anodic anoxia anthony anti antre anyhow aoudad apemen apiary apodal apollo appel apple april apse arcade archon areal argali argue aright arkose armpit around arrear arroyo arsenal arsenal1 artemis artery arvo ascot asdf1234 asdfgh asdfghjkl ashley ashram aslope assay asshole assize assure asteroid astray ataxic athena atlas atomy atrial attend attrit audi audile augur august aura aurora autism autumn avalanche avdp aviary avouch award awhirl axial axseed azine babble babygirl bach bacon baddie bagel bagmen bailey bailie baked baldy ballad balm banana band bangle banket banyan barbie barcelona barge barker baron barret baryta baseball basic basque batch bathos batman batter bawbee bazaar beady beanie beaten becalm bedbug bedlam beep beezer befoul begird behead being belie bella belly bemire bender benumb berk berths best bethel better bewray bhang bicarb bidder biffin biggin biker bill binal binge biog biota bird births bistro bitch123 bitt blade blammo blat blaze blear blend blimey bliss blizzard block bloody blouse bludge bluish blush bmw boatel bocage bodice boga bogon bola bolo bonbon bongo bonsai booger boon booths bora boreal borne bosk bossy bother bough bound bovine bowl bowyer boxing boyla brae brake brandon branny bratty braxy bread bree brei brian bribe bridle brill briony brock brolly brooch broths brownie brumal brushy bubba bucket buddle buddy buffet bugler bulbil bull bumkin bunch bungle bunyip bureau burger burgoo burl burnet bursa busboy busily bust buster butene butter butty buzzer byplay byword cablet cachou cadent caeoma cagey caird calces california calla callofduty calque camaro came camera campo canada canc candy cane canner canopy canto canvas caplet capsid carboy careen caries carnet carpel carry carve cased casing cast castle catchy catnap caudad caulk cave cavity cecity ceil cello census centum cerberus ceria cert cesta chaeta chalet champion change changeme changeme123 char charles charlie chary chatty checky cheese cheesy chelsea chelsea1 cherry cherty chevre chiack chicago chide chilly chinch chiral chit chloe chocolate choice chomp choral chosen chris chromo chuffy chunk chyack cicely cimex cipher cirrus cisco citric civics clam clap clasp clavus cleave clepe cliche climb clink cloche clomp close cloudy cloy clumsy clxi coach coated cobble coca cockle codded codon coffee coffle cohort coin cold collar colon colure combat comedo comet comity comose computer computer1 concha confab conic consol contra cook cookie coomb copal copper coral corer corky cornu corona corr corvee corvette cosher cosmos costa cottar coughs coupe cove cowage cowboys cowpat coypu crabby crake cranny crasis crave craze create creep crepey crew cricket crime crises croak crony crotch crowd crude crumby crust cryst crystal cubic cuddly culch culm cumber cupcake cupid curacy curdle curia curler curt curvy cuss cutey cutie cutter cyber cycad cycling cyclone cymbal cystic dacha daemon dagoes daimon dale dammar dampen dandle daniel dank daric darn dasher dative daunt david dazed deadly dear debate decade deceit december decl dedal deepen default define degust deist delete delhi delude deme demo demon demure denim denude deport deriv descry desert desorb detox devil devour dextro dhyana diablo diam diamond dibs dicker diddly dieter dight dill dimple dinge dinky diplex dire dirty discord disk distal diva divine dizzy dobla doctor dodo doggo doit dolman dona donjon doodad dopa dora dorp dosage dotard dottle dough dove down doyen draft dragon dragon1 drama drawer dream dreary drench drill driver drongo drossy drudge druse dubbed duck duel duffel dulia dumb dune dunno duplet duro duster dweeb dyeing dynode eagle earl earth earthy east ebon echoic eclipse ectype edger edit eerily effuse egoist eight elan elder eleven elixir elver embay ember embow emerald emery emily emmet empire empty encamp endear enema energy engird enisle ennead enrich ensue entoil envy eonian ephahs epoch equate equinox erbium erne error eryngo escudo essive estrum ethene ethyl eulogy event evite exam excide exedra exhume exon expert exsert extort eyeful eyrir facebook facies fade faggot fairy faith fakir falcon fame fandom fanon farcy farmer fast fatted faucet fauve faze featly february fedora feet fell felony fenced feoff fermi ferrari ferule fester fetish feudal fibbed fichu fidge fiesta figure filial film filthy finder finish fipple firry fisher fitted fizgig flabby flair flame flan flashy flaw fledge flesh fley flint flitch floe floppy florida flory flowed flower fluid flunky flyby foam foeman foible folia folkie fondle foot football foray fordo forest forever forget format fort fortnite fosse four fracas framed fraud freedom fremd fresh friday frig fringy frize frolic frost frosty frowzy frump fuckyou fucus fuggy fulmar fundus funnel furor fusain fustic futbol fuzzy gabbro gadder gaffer gaiety gala galaxy gall galore gambol gamma gamy ganof garb garlic gash gasp gather gaunt gavel gazebo geeing geld gender genial genned gentle geog germ geum ghetto ghost gibbon gigged gilder gimel ginger ginkgo girl gite glacier glad gland glazed gleet glim gloat gloomy glove glum glyph gneiss goal gobble godson goggly goku golden golfer golly goniff goods google gooier gopher gorp gothic gourde gown grace graded grain granny grass gravel grease greedy grid griffin grigri grin grippy gritty groin gross ground grow grudge grump guan guenon guest guided guimpe guitar gules gumbo gunky gunsel guru gusto gutty gypsy gyrus hack hacker hackme hades haeres haiku hajjes hale hallow halo halutz hammed handle hanker hannah happy harass hark harley harrow hasp hatch hate haul haver hazan hazmat healed hearse heart heaths heaven heckle heed heifer heineken hell hellfire hello hemal hemp hepcat hercules herd hereof hermes hermit heron hewer hgwy hide highs hila hinge hippie hist hoar hobbit hockey hockey1 hodden hogger hokey hole holly homage homily honda honey hong hoodie hookup hooter hope hora horizon hornet horst hostel hotted house howl hubris hula humble hummer humus hunky hunter2 hurler hurricane hush hutch hydra hydro hymnal hyrax iatric iceman icemen iconic idiocy idyll ilea iliac iloveyou iloveyou1 iloveyou2 imam imit impala impf impugn incant incult indef india indigo induna infer inferno infuse inhere inkle inmost insane instar intend internet internet1 intima inurn invt iodism ionone irenic ironic island islet issue itchy izard jack jaggy jamb james jangly january jarred jason jayvee jeer jello jennifer jerk jessica jester jibber jiggly jingly jitter jock jogger joist joking jordan joseph josh joshua joule jowly judge judo jugum julep jungle junta jupiter jurist justin jutted kahuna kakapo kalong kanaka kaphs karate kaross katana kayak kedge kegler kelvin kente kerala kerne ketone kevin khan kibe kidded kike killer kimono kinds kingdom kino kishke kith kiwi kluge knawel knife knight knoll knur kohl kopeck koumis kraken kris kronos kuchen kumiss kungfu kwacha labia labrum lacuna ladino lagger laird lakers lamb lamborghini lamp land lanky lapin larch largo larva lash lateen lather latke laughs lauren lavash lawyer layup lead leaky lease lech leek legacy leggy lehr lend lent leptin lessor letmein letmein! letmein1 letmein123 levee lewd liar lice lied lifer light lightning liken lily limen limpid linear lingam linkup linux liny lippy lisper litas litho lively liverpool liverpool1 lizard loafer loaves lobo lock locum loess loggia login logon loki loll london long looker loopy lopped lore losel lotic loughs lousy love lovely lovey loyal lucent lucifer lucky luetic lulu lumpy lunar lunge lurch lush luteal lxii lymph lyrist lytta macle madcap madrid maduro maggie magic magnet maid maim making malign maloti mambo mana manga maniac manned mantes manuf manutd mara march mare marine mario markka marred mars marten mascot mask mast master mating matrix matthew matzoh maundy maxima mayo mdse mean meatus medial medlar mega megan melee melted memory menhir mentor mercedes mercury merger mermen mesne metal meteor metic mewl michael mick middle midnight midst mignon mikvos miler milker milord mincer minecraft mini mink minuet mire misc mishap missed miter mixer moaner mocker modest mogul mojo molder molt monas monday monies monkey monkey1 monsoon month moon moonlight moose mopish morass morgen morris morula most mothy motor mound mountain mousy mover much mucose mudra muffin mugger mule mulley mumbai mumps murder murphy muse music muskeg mussel mustang mutate mutual muzzy myosin myth nabob nagana naira nance nape nard narrow naruto natch natty navar neap nebula nectar negus neon neptune nerval netflix netted neut newish newyork ngwee nickel nicole niello niggle nimbly ninja ninon nipple nitric noble node noesis nolo noncom nookie norm nostoc notify nova november nowise nubbly nudist numb nuncle nutter nymph oasis obeah obit oboe obtect occupy ocean ocker octave october oddity odin odor office ogee ogress oilman oldie oleum omasum once ontic oohs ooze open opine optima oracle orange orate ordain organ origan ornate oryx osprey other otto ouster outfit outlay outset ovate ovoid owned oxide oyster p@ssw0rd p@ssword pacha padauk paella pagoda paired paleo pallor paltry pancake pander pandora panic panzer papery para pard pareve paris park parody parsec parve pass pass123 pass1234 passe passw0rd password password! password1 password123 password2020 password2021 password2022 password2023 password2024 password2025 password2026 pasta pastel pataca pathol patois patriots patty paved paxwax payola peace peak peanut peart pecan pedant peeler peeve pegasus pelage pelt pencil penna pentad peplos pepper perdu perky pert pesky petal petrol peyote phantom phat phew phlegm phoenix phone photic phyle piano piazza pickle piddly pieta piglet piker pileus pilose pinata piney pinko pinta pious pipped pirate pirog pistol piths pituri pizza place plague planar planet plashy platys pleach plebe plexor plinth plow plum plunk pluto pneuma podded poetic poilu poke pokemon pole polish pollen pome poncho pongid poof poor poppa porch porn porsche posada poseidon poss poster poteen potpie pouf pouter power prana prater preach prefer prep presto prey priest primp princess priory prize profit promo proper prov prude pseudy psyche pubic pucka puffin puli pulpy pump punily punnet pupate puree purity purple pursue pussy putter pwned pyknic pyrite qadi qazwsx quad quail quake quant quasar quean query quiet quinoa quipu quiver quota qwer1234 qwerty qwerty! qwerty09 qwerty1 qwerty12 qwerty123 qwerty2020 qwerty2021 qwerty2022 qwerty2023 qwerty2024 qwertyui qwertyuiop rabbit rachel rachis racket radii radon ragbag ragman railer rainbow rajah rall rammer rancho ranee ranger ransom rapine rapt rasher ratbag ratify ratted ravel raze react reamer reaper rebato rebuke reckon rect recur redcap redtop reef reeve refix refund regexp regret reign relay relish remark remold renege rental repair repine resat reshow resole retard retrad revel revise rewash rheum rhyme riant ribose richard rictus ridgy rifler rigor rimose rinse ripped riser ritard river roamer robbed robert roblox robot rocky rode role romper roofie roose root root123 root1234 rosary rota rotted roughs route rowel rubble ruby ruck rueful rugose rumba rump runlet running runway rushy ruth ryan sable sacra sades safety said sake salep sally salpa salve samantha same sample samurai sang sapele sapphire sarah saran saros sassy satin saturday saturn saucer savage savior saying scald scamp scarab scathe scheme school sclera scoot scorn scowl scream scrim scroop scud scummy scuta seabed seance secant secret sector security sedgy seeing seep seiner selah selves sendal seniti sensor sepses september septum serdab series serow sestet settle sewan sexpot shabby shadow shaft shaker shalt shanny sharer shaver sheath sheet shelty sheugh shill shinny shirty shithead shmear shod shogun shool shorty show shrew shrine shrunk shunt sick side sieve sigil signet silent silt silver simile since singer sinter sire sister sixth sizzle skeg skewer skim skip skivvy skunk slaggy slant slaver sleazy sleety sliced slim slip slog slosh sloven slug slur slype smart smegma smile smirch smock smoky smudgy snafu snappy snatch sneeze snipe sniper snobby snooty snout soak sober soccer soccer1 socman sofa soggy solace solar solely solstice solute sonant sonic sonny sophie sopor sore sort sough soul sour sower spae spank spark sparky spartan spasm speak specter sped spend sphere spider spile spiny spirit spite splice spoil spooky sporty spotify sprang spring sprint sprue spumy spurry squama squeak squirm stacc staid stalky stand staple starlight start starwars stated stdio steak steel steelers stele step stephanie stet steven stifle stingo stipel stoa stogie stolon stooge storax storm stoup strait straw strew strife strobe strove strut studly stumpy stupid stymie subaru subito subtle sucker sudsy sugar suint sulcus sultan summer summon sunday sundew sunn sunrise sunset sunshine superman supine supt surety surra sushi sutler swage swan swart swaths swede sweetheart sweven swimming swinge switch swoosh swung sync synths system table tach tacky taco tagger tain takin tali tally tame tampon tanh tannin tapir targe tarp tarsia task taster tattle tauten taxeme taylor tayra teal teaser tedder teeter telfer telson temp temp123 tempest tenant tenge tennis tenrec tenths tepid tequila terf terra test test123 test1234 tested testing tetany tetryl texas thank thecae theist theory theta thief thing this thomas thor thorny thrash threw throb thrum thump thunder thursday thymic tiger titan tokyo toor tornado toyota tremor trojan trustno1 tsunami tuesday tyler typhoon ubuntu unicorn united universe uranus user user123 user1234 vampire venus victory viking vodka volcano waffle warrior wednesday welcome welcome! welcome1 welcome123 welcome2024 welcome2025 welcome2026 werewolf whatever whiskey william windows winner winter wizard yamaha yankees yellow youtube zaq12wsx zelda zenith zeus zombie zxcv1234 zxcvbnm".split(" "));
+
+  // =========================================================================
+  // 2. UNBIASED CSPRNG (Web Crypto API + Rejection Sampling + Fisher-Yates)
+  // =========================================================================
+  function csprngInt(max) {
+    if (max <= 1) return 0;
+    const limit = Math.floor(0x100000000 / max) * max;
+    const buf = new Uint32Array(1);
+    let val;
+    do {
+      crypto.getRandomValues(buf);
+      val = buf[0];
+    } while (val >= limit);
+    return val % max;
+  }
+
+  function csprngBytes(n) {
+    const arr = new Uint8Array(n);
+    crypto.getRandomValues(arr);
+    return arr;
+  }
+
+  function shuffleArray(arr) {
+    for (let i = arr.length - 1; i > 0; i--) {
+      const j = csprngInt(i + 1);
+      const tmp = arr[i];
+      arr[i] = arr[j];
+      arr[j] = tmp;
+    }
+    return arr;
+  }
+
+  // =========================================================================
+  // 3. NATO PHONETIC SPELLER
+  // =========================================================================
+  const NATO_LETTERS = {
+    a:'Alfa', b:'Bravo', c:'Charlie', d:'Delta', e:'Echo', f:'Foxtrot',
+    g:'Golf', h:'Hotel', i:'India', j:'Juliett', k:'Kilo', l:'Lima',
+    m:'Mike', n:'November', o:'Oscar', p:'Papa', q:'Quebec', r:'Romeo',
+    s:'Sierra', t:'Tango', u:'Uniform', v:'Victor', w:'Whiskey', x:'X-ray',
+    y:'Yankee', z:'Zulu'
+  };
+  const NATO_DIGITS = {
+    '0':'zero','1':'one','2':'two','3':'three','4':'four',
+    '5':'five','6':'six','7':'seven','8':'eight','9':'niner'
+  };
+  const NATO_SYMBOLS = {
+    '!':'bang','@':'at','#' :'hash','$':'dollar','%':'percent','^':'caret',
+    '&':'ampersand','*':'asterisk','(':'left-paren',')':'right-paren',
+    '-':'dash','_':'underscore','=':'equals','+':'plus','[':'left-bracket',
+    ']':'right-bracket','{':'left-brace','}':'right-brace',';':'semicolon',
+    ':':'colon',',':'comma','.':'dot','<':'less-than','>':'greater-than',
+    '?':'question','/':'slash','\\':'backslash','|':'pipe','~':'tilde',
+    '`':'backtick',' ':'space',"'":'apostrophe','"':'quote'
+  };
+
+  function toNatoHTML(str) {
+    if (!str) return '';
+    const tokens = [];
+    for (const ch of str) {
+      const lower = ch.toLowerCase();
+      if (NATO_LETTERS[lower]) {
+        const isUpper = ch !== lower;
+        const word = NATO_LETTERS[lower];
+        tokens.push(`<span class="nato-token">${isUpper ? '<strong>' + word.toUpperCase() + '</strong>' : word.toLowerCase()}</span>`);
+      } else if (NATO_DIGITS[ch]) {
+        tokens.push(`<span class="nato-token" style="color:var(--char-digit)">${NATO_DIGITS[ch]}</span>`);
+      } else {
+        const sym = NATO_SYMBOLS[ch] || `char(${ch.charCodeAt(0)})`;
+        tokens.push(`<span class="nato-token" style="color:var(--char-symbol)">${escapeHtml(sym)}</span>`);
+      }
+    }
+    return tokens.join('<span class="nato-sep">·</span>');
+  }
+
+  function escapeHtml(s) {
+    return s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  }
+
+  // =========================================================================
+  // 4. APPLICATION VOLATILE RAM STATE
+  // =========================================================================
+  const state = {
+    activeTab: 'password',
+    currentSecret: '',
+    currentEntropy: 0,
+    currentModeLabel: 'Random Password',
+    isMasked: false,
+    isWiped: false,
+    batchList: [],
+    ppSep: '-',
+    ppCase: 'title',
+    activeKeyType: 'uuid',
+    autoWipeEnabled: false,
+    autoWipeSeconds: 60,
+    autoWipeInterval: null
+  };
+
+  // DOM References
+  const $ = id => document.getElementById(id);
+  const outputCard = $('outputCard');
+  const outputModeLabel = $('outputModeLabel');
+  const entropyPill = $('entropyPill');
+  const entropyText = $('entropyText');
+  const secretDisplay = $('secretDisplay');
+  const strengthBarFill = $('strengthBarFill');
+  const natoBody = $('natoBody');
+  const clipboardNotice = $('clipboardNotice');
+
+  // =========================================================================
+  // 5. COLOR-CODED DISPLAY & ENTROPY UI
+  // =========================================================================
+  function getStrengthMeta(bits) {
+    if (bits >= 100) return { label: 'Very Strong', cls: '', color: 'var(--success)', pct: 100 };
+    if (bits >= 75)  return { label: 'Strong', cls: '', color: 'var(--success)', pct: 82 };
+    if (bits >= 50)  return { label: 'Good', cls: 'medium', color: 'var(--warning)', pct: 60 };
+    if (bits >= 32)  return { label: 'Fair', cls: 'medium', color: 'var(--orange)', pct: 40 };
+    return { label: 'Weak', cls: 'weak', color: 'var(--danger)', pct: Math.max(12, Math.round((bits / 32) * 35)) };
+  }
+
+  function colorizeSecretHTML(secret, isPassphrase) {
+    let html = '';
+    for (const ch of secret) {
+      const esc = escapeHtml(ch);
+      if (ch >= 'A' && ch <= 'Z') {
+        html += `<span class="c-upper">${esc}</span>`;
+      } else if (ch >= 'a' && ch <= 'z') {
+        html += `<span class="c-lower">${esc}</span>`;
+      } else if (ch >= '0' && ch <= '9') {
+        html += `<span class="c-digit">${esc}</span>`;
+      } else if (isPassphrase && (ch === '-' || ch === '_' || ch === '.' || ch === ' ')) {
+        html += `<span class="c-sep">${esc}</span>`;
+      } else {
+        html += `<span class="c-symbol">${esc}</span>`;
+      }
+    }
+    return html;
+  }
+
+  function renderOutput() {
+    outputModeLabel.textContent = state.currentModeLabel;
+    if (state.isWiped || !state.currentSecret) {
+      secretDisplay.classList.add('wiped');
+      secretDisplay.textContent = 'Cleared — click Regenerate to create a new secret.';
+      entropyPill.className = 'entropy-pill weak';
+      entropyText.textContent = '0 bits • Cleared';
+      strengthBarFill.style.width = '0%';
+      natoBody.textContent = 'No active secret.';
+      return;
+    }
+
+    secretDisplay.classList.remove('wiped');
+    if (state.isMasked) {
+      secretDisplay.textContent = '•'.repeat(Math.min(state.currentSecret.length, 48));
+      natoBody.textContent = 'Unmask secret to view NATO phonetic readout.';
+    } else {
+      secretDisplay.innerHTML = colorizeSecretHTML(state.currentSecret, state.activeTab === 'passphrase');
+      natoBody.innerHTML = toNatoHTML(state.currentSecret);
+    }
+
+    const meta = getStrengthMeta(state.currentEntropy);
+    entropyPill.className = `entropy-pill ${meta.cls}`.trim();
+    entropyText.textContent = `${state.currentEntropy.toFixed(1)} bits • ${meta.label}`;
+    strengthBarFill.style.width = `${meta.pct}%`;
+    strengthBarFill.style.background = meta.color;
+  }
+
+  function setGeneratedSecret(secret, entropyBits, modeLabel) {
+    state.isWiped = false;
+    state.currentSecret = secret;
+    state.currentEntropy = entropyBits;
+    state.currentModeLabel = modeLabel;
+    clipboardNotice.style.display = 'none';
+    resetAutoWipeCountdown();
+    renderOutput();
+  }
+
+  // =========================================================================
+  // 6. WORKSPACE 1: RANDOM PASSWORD GENERATOR
+  // =========================================================================
+  const UPPER = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+  const LOWER = 'abcdefghijklmnopqrstuvwxyz';
+  const DIGITS = '0123456789';
+  const AMBIGUOUS = new Set(['0', 'O', 'o', '1', 'l', 'I', '|']);
+
+  function getPasswordPools() {
+    const excludeAmb = $('chkExcludeAmbiguous').checked;
+    const filterAmb = s => excludeAmb ? [...s].filter(c => !AMBIGUOUS.has(c)).join('') : s;
+
+    const pools = [];
+    if ($('chkUpper').checked) pools.push(filterAmb(UPPER));
+    if ($('chkLower').checked) pools.push(filterAmb(LOWER));
+    if ($('chkDigits').checked) pools.push(filterAmb(DIGITS));
+    if ($('chkSymbols').checked) {
+      const rawSym = $('customSymbolsInput').value;
+      const cleanSym = [...new Set([...rawSym].filter(c => {
+        const code = c.charCodeAt(0);
+        return code >= 33 && code <= 126 && !/[A-Za-z0-9]/.test(c);
+      }))];
+      const filteredSym = excludeAmb ? cleanSym.filter(c => !AMBIGUOUS.has(c)).join('') : cleanSym.join('');
+      if (filteredSym.length > 0) pools.push(filteredSym);
+    }
+    return pools.filter(p => p.length > 0);
+  }
+
+  function generatePronounceablePassword(length, guaranteeClass) {
+    const excludeAmb = $('chkExcludeAmbiguous').checked;
+    const useUpper = $('chkUpper').checked;
+    const useLower = $('chkLower').checked;
+    const useDigits = $('chkDigits').checked;
+    const useSymbols = $('chkSymbols').checked;
+
+    const filterAmb = s => excludeAmb ? [...s].filter(c => !AMBIGUOUS.has(c)).join('') : s;
+    const consonants = filterAmb('bcdfghjklmnpqrstvwxyz');
+    const vowels = filterAmb('aeiou');
+    const digitPool = filterAmb(DIGITS);
+    let symPool = '';
+    if (useSymbols) {
+      const rawSym = $('customSymbolsInput').value;
+      const cleanSym = [...new Set([...rawSym].filter(c => {
+        const code = c.charCodeAt(0);
+        return code >= 33 && code <= 126 && !/[A-Za-z0-9]/.test(c);
+      }))];
+      symPool = excludeAmb ? cleanSym.filter(c => !AMBIGUOUS.has(c)).join('') : cleanSym.join('');
+    }
+
+    // Reserve slots at end for digits/symbols if enabled so syllables stay readable
+    const extras = [];
+    if (useDigits && digitPool.length > 0 && length >= 4) {
+      extras.push({ pool: digitPool, ch: digitPool[csprngInt(digitPool.length)] });
+    }
+    if (useSymbols && symPool.length > 0 && length >= 5) {
+      extras.push({ pool: symPool, ch: symPool[csprngInt(symPool.length)] });
+    }
+    if (guaranteeClass && extras.length > 0 && length - extras.length < 2) {
+      extras.length = Math.max(0, length - 2);
+    }
+
+    const alphaLen = Math.max(1, length - extras.length);
+    const chars = [];
+    let entropy = 0;
+    const startWithConsonant = csprngInt(2) === 0;
+
+    for (let i = 0; i < alphaLen; i++) {
+      const isConsonant = startWithConsonant ? (i % 2 === 0) : (i % 2 === 1);
+      const pool = isConsonant ? consonants : vowels;
+      let ch = pool[csprngInt(pool.length)];
+      entropy += Math.log2(pool.length);
+
+      if (useUpper && useLower) {
+        if (csprngInt(3) === 0) {
+          ch = ch.toUpperCase();
+        }
+        entropy += 0.918; // ~1/3 chance uppercase
+      } else if (useUpper) {
+        ch = ch.toUpperCase();
+      }
+      chars.push(ch);
+    }
+
+    // Guarantee at least 1 upper and 1 lower if both classes active & guaranteeClass is on
+    if (guaranteeClass && useUpper && useLower && alphaLen >= 2) {
+      if (!chars.some(c => c >= 'A' && c <= 'Z')) {
+        const idx = csprngInt(alphaLen);
+        chars[idx] = chars[idx].toUpperCase();
+      }
+      if (!chars.some(c => c >= 'a' && c <= 'z')) {
+        const upperIndices = chars.map((c, idx) => idx).filter(idx => chars[idx] >= 'A' && chars[idx] <= 'Z');
+        const idx = upperIndices.length > 1 ? upperIndices[csprngInt(upperIndices.length)] : 0;
+        chars[idx] = chars[idx].toLowerCase();
+      }
+    }
+
+    for (const ex of extras) {
+      chars.push(ex.ch);
+      entropy += Math.log2(ex.pool.length);
+    }
+
+    return { secret: chars.join(''), entropy };
+  }
+
+  function generateSinglePassword(length, pools, guaranteeClass) {
+    if ($('chkPronounceable').checked && ($('chkUpper').checked || $('chkLower').checked)) {
+      return generatePronounceablePassword(length, guaranteeClass);
+    }
+
+    const combined = [...new Set(pools.join(''))].join('');
+    if (!combined.length) return { secret: '', entropy: 0 };
+
+    const chars = [];
+    if (guaranteeClass && length >= pools.length) {
+      for (const pool of pools) {
+        chars.push(pool[csprngInt(pool.length)]);
+      }
+      while (chars.length < length) {
+        chars.push(combined[csprngInt(combined.length)]);
+      }
+      shuffleArray(chars);
+    } else {
+      for (let i = 0; i < length; i++) {
+        chars.push(combined[csprngInt(combined.length)]);
+      }
+    }
+
+    const entropy = length * Math.log2(combined.length);
+    return { secret: chars.join(''), entropy };
+  }
+
+  function generatePasswordMain() {
+    const len = Math.max(8, Math.min(128, parseInt($('pwLengthInput').value, 10) || 20));
+    $('pwLengthSlider').value = len;
+    $('pwLengthInput').value = len;
+    const pools = getPasswordPools();
+    if (pools.length === 0) {
+      $('chkLower').checked = true;
+      return generatePasswordMain();
+    }
+    const guarantee = $('chkGuaranteeClass').checked;
+    const res = generateSinglePassword(len, pools, guarantee);
+    const modePrefix = $('chkPronounceable').checked && ($('chkUpper').checked || $('chkLower').checked)
+      ? 'Pronounceable Password'
+      : 'Random Password';
+    setGeneratedSecret(res.secret, res.entropy, `${modePrefix} (${len} chars)`);
+  }
+
+  function generateBatch(count) {
+    const len = Math.max(8, Math.min(128, parseInt($('pwLengthInput').value, 10) || 20));
+    const pools = getPasswordPools();
+    if (pools.length === 0) return;
+    const guarantee = $('chkGuaranteeClass').checked;
+
+    state.batchList = [];
+    for (let i = 0; i < count; i++) {
+      state.batchList.push(generateSinglePassword(len, pools, guarantee));
+    }
+    renderBatchList();
+    resetAutoWipeCountdown();
+  }
+
+  function renderBatchList() {
+    const listEl = $('batchList');
+    const hasItems = state.batchList.length > 0;
+    $('copyAllBatchBtn').disabled = !hasItems;
+    $('downloadBatchTxtBtn').disabled = !hasItems;
+
+    if (!hasItems) {
+      listEl.style.display = 'none';
+      listEl.innerHTML = '';
+      return;
+    }
+    listEl.style.display = 'flex';
+    listEl.innerHTML = state.batchList.map((item, idx) => `
+      <div class="batch-item">
+        <span class="batch-secret">${state.isMasked ? '•'.repeat(Math.min(item.secret.length, 32)) : colorizeSecretHTML(item.secret, false)}</span>
+        <button class="btn btn-sm" data-copy-batch="${idx}" type="button">Copy</button>
+      </div>
+    `).join('');
+  }
+
+  // =========================================================================
+  // 7. WORKSPACE 2: MEMORABLE PASSPHRASE GENERATOR (OFFLINE DICEWARE)
+  // =========================================================================
+  function generatePassphraseMain() {
+    const count = Math.max(3, Math.min(12, parseInt($('ppWordInput').value, 10) || 5));
+    $('ppWordSlider').value = count;
+    $('ppWordInput').value = count;
+
+    const words = [];
+    for (let i = 0; i < count; i++) {
+      let w = WORDLIST[csprngInt(WORDLIST.length)];
+      if (state.ppCase === 'title') {
+        w = w.charAt(0).toUpperCase() + w.slice(1);
+      } else if (state.ppCase === 'upper') {
+        w = w.toUpperCase();
+      } else if (state.ppCase === 'random') {
+        if (csprngInt(2) === 1) w = w.toUpperCase();
+      }
+      words.push(w);
+    }
+
+    let extraEntropy = 0;
+    let sep = state.ppSep;
+    let phrase = '';
+    const randSepPool = '0123456789!@#$%&*';
+
+    if (sep === 'random') {
+      for (let i = 0; i < words.length; i++) {
+        phrase += words[i];
+        if (i < words.length - 1) {
+          phrase += randSepPool[csprngInt(randSepPool.length)];
+          extraEntropy += Math.log2(randSepPool.length);
+        }
+      }
+    } else {
+      phrase = words.join(sep);
+    }
+
+    if ($('chkPpAppend').checked) {
+      const symPool = '!@#$%&*?';
+      const digit = DIGITS[csprngInt(DIGITS.length)];
+      const sym = symPool[csprngInt(symPool.length)];
+      phrase += digit + sym;
+      extraEntropy += Math.log2(10 * symPool.length);
+    }
+
+    const baseEntropy = count * Math.log2(WORDLIST.length);
+    const caseEntropy = state.ppCase === 'random' ? count : 0;
+    setGeneratedSecret(phrase, baseEntropy + extraEntropy + caseEntropy, `Diceware Passphrase (${count} words)`);
+  }
+
+  // =========================================================================
+  // 8. WORKSPACE 3: PINS, DEVELOPER KEYS & DETERMINISTIC PBKDF2
+  // =========================================================================
+  function isWeakPin(pin) {
+    if (/^(\d)\1+$/.test(pin)) return true;
+    if (pin.length >= 4 && pin.length % 2 === 0) {
+      const pair = pin.slice(0, 2);
+      if (pair.repeat(pin.length / 2) === pin) return true;
+    }
+    for (let i = 0; i <= pin.length - 3; i++) {
+      const a = pin.charCodeAt(i);
+      const b = pin.charCodeAt(i + 1);
+      const c = pin.charCodeAt(i + 2);
+      if ((b === a + 1 && c === b + 1) || (b === a - 1 && c === b - 1)) {
+        return true;
+      }
+    }
+    return false;
+  }
+
+  function generatePin(digits) {
+    const safe = $('chkPinSafe').checked;
+    let pin = '';
+    let attempts = 0;
+    do {
+      pin = '';
+      for (let i = 0; i < digits; i++) {
+        pin += DIGITS[csprngInt(10)];
+      }
+      attempts++;
+    } while (safe && isWeakPin(pin) && attempts < 200);
+
+    setGeneratedSecret(pin, digits * Math.log2(10), `${digits}-Digit Numeric PIN`);
+  }
+
+  function bytesToHex(bytes) {
+    return Array.from(bytes, b => b.toString(16).padStart(2, '0')).join('');
+  }
+
+  function bytesToBase64(bytes) {
+    let bin = '';
+    for (const b of bytes) bin += String.fromCharCode(b);
+    return btoa(bin);
+  }
+
+  function generateDevKey(type) {
+    state.activeKeyType = type;
+    document.querySelectorAll('#devKeyGrid .key-btn').forEach(b => {
+      b.classList.toggle('active', b.dataset.keytype === type);
+    });
+
+    if (type === 'uuid') {
+      const b = csprngBytes(16);
+      b[6] = (b[6] & 0x0f) | 0x40;
+      b[8] = (b[8] & 0x3f) | 0x80;
+      const hex = bytesToHex(b);
+      const uuid = `${hex.slice(0,8)}-${hex.slice(8,12)}-${hex.slice(12,16)}-${hex.slice(16,20)}-${hex.slice(20)}`;
+      setGeneratedSecret(uuid, 122, 'UUID v4 (RFC 4122)');
+    } else if (type === 'hex128') {
+      setGeneratedSecret(bytesToHex(csprngBytes(16)), 128, '128-bit Hex Key');
+    } else if (type === 'hex256') {
+      setGeneratedSecret(bytesToHex(csprngBytes(32)), 256, '256-bit Hex Key');
+    } else if (type === 'hex512') {
+      setGeneratedSecret(bytesToHex(csprngBytes(64)), 512, '512-bit Hex Key');
+    } else if (type === 'b64') {
+      setGeneratedSecret(bytesToBase64(csprngBytes(32)), 256, '256-bit Base64 Secret');
+    } else if (type === 'b64url') {
+      const b64u = bytesToBase64(csprngBytes(32)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+      setGeneratedSecret(b64u, 256, '256-bit Base64URL JWT Secret');
+    } else if (type === 'wpa') {
+      let key = '';
+      for (let i = 0; i < 63; i++) {
+        key += String.fromCharCode(33 + csprngInt(94));
+      }
+      setGeneratedSecret(key, 63 * Math.log2(94), 'WPA2 / WPA3 63-Char Wi-Fi Key');
+    } else if (type === 'crockford') {
+      const CROCKFORD = '0123456789ABCDEFGHJKMNPQRSTVWXYZ';
+      const groups = [];
+      for (let g = 0; g < 4; g++) {
+        let part = '';
+        for (let c = 0; c < 4; c++) {
+          part += CROCKFORD[csprngInt(CROCKFORD.length)];
+        }
+        groups.push(part);
+      }
+      setGeneratedSecret(groups.join('-'), 16 * 5, 'Crockford Base32 Recovery Code');
+    }
+  }
+
+  async function deriveDeterministicKey() {
+    const master = $('detMaster').value;
+    const site = $('detSite').value.trim().toLowerCase();
+    const counter = Math.max(1, parseInt($('detCounter').value, 10) || 1);
+    const length = Math.max(8, Math.min(64, parseInt($('detLength').value, 10) || 20));
+    const statusEl = $('deriveStatus');
+
+    if (!master || !site) {
+      statusEl.textContent = 'Enter both a Master Secret and Site/Service.';
+      statusEl.style.color = 'var(--danger-fg)';
+      return;
+    }
+
+    statusEl.textContent = 'Deriving via PBKDF2-SHA-256 (300,000 iterations)...';
+    statusEl.style.color = 'var(--text-muted)';
+
+    try {
+      const enc = new TextEncoder();
+      const keyMaterial = await crypto.subtle.importKey(
+        'raw', enc.encode(master), 'PBKDF2', false, ['deriveBits']
+      );
+      const salt = enc.encode(`pass-forge:v1:${site}:${counter}`);
+      const derivedBits = await crypto.subtle.deriveBits(
+        { name: 'PBKDF2', salt, iterations: 300000, hash: 'SHA-256' },
+        keyMaterial,
+        512
+      );
+      const seedBytes = new Uint8Array(derivedBits);
+      const pool = UPPER + LOWER + DIGITS + '!@#$%^&*()-_=+';
+      const poolLen = pool.length;
+
+      let stream = [];
+      let blockIdx = 0;
+      while (stream.length < length * 4) {
+        const blockInput = new Uint8Array(seedBytes.length + 1);
+        blockInput.set(seedBytes);
+        blockInput[seedBytes.length] = blockIdx++;
+        const hashBuf = await crypto.subtle.digest('SHA-256', blockInput);
+        stream.push(...new Uint8Array(hashBuf));
+      }
+
+      const limit = Math.floor(256 / poolLen) * poolLen;
+      let out = '';
+      let ptr = 0;
+      while (out.length < length && ptr < stream.length) {
+        const b = stream[ptr++];
+        if (b < limit) {
+          out += pool[b % poolLen];
+        }
+      }
+
+      setGeneratedSecret(out, length * Math.log2(poolLen), `Deterministic Key (${site} #${counter})`);
+      statusEl.textContent = 'Derived in RAM (not stored).';
+      statusEl.style.color = 'var(--success)';
+    } catch (err) {
+      statusEl.textContent = 'Web Crypto PBKDF2 unavailable in this context.';
+      statusEl.style.color = 'var(--danger-fg)';
+    }
+  }
+
+  // =========================================================================
+  // 9. WORKSPACE 4: OFFLINE PASSWORD STRENGTH X-RAY
+  // =========================================================================
+  const KEYBOARD_ROWS = [
+    'qwertyuiop', 'asdfghjkl', 'zxcvbnm', '1234567890',
+    'qazwsxedcrfvtgbyhnujmikolp'
+  ];
+
+  function formatCrackTime(seconds) {
+    if (seconds < 0.001) return 'Instant';
+    if (seconds < 1) return `${Math.round(seconds * 1000)} ms`;
+    if (seconds < 60) return `${seconds.toFixed(1)} sec`;
+    const mins = seconds / 60;
+    if (mins < 60) return `${Math.round(mins)} min`;
+    const hrs = mins / 60;
+    if (hrs < 24) return `${Math.round(hrs)} hours`;
+    const days = hrs / 24;
+    if (days < 30) return `${Math.round(days)} days`;
+    const months = days / 30.44;
+    if (months < 12) return `${Math.round(months)} months`;
+    const years = days / 365.25;
+    if (years < 1000) return `${Math.round(years)} years`;
+    if (years < 1e6) return `${(years / 1000).toFixed(1)}k years`;
+    if (years < 1e9) return `${(years / 1e6).toFixed(1)}M years`;
+    if (years < 1e12) return `${(years / 1e9).toFixed(1)}B years`;
+    return 'Trillions+ years';
+  }
+
+  function deLeet(s) {
+    return s.toLowerCase()
+      .replace(/0/g, 'o')
+      .replace(/1/g, 'i')
+      .replace(/3/g, 'e')
+      .replace(/4/g, 'a')
+      .replace(/5/g, 's')
+      .replace(/7/g, 't')
+      .replace(/@/g, 'a')
+      .replace(/\$/g, 's')
+      .replace(/!/g, 'i');
+  }
+
+  function detectPassphraseWords(pw) {
+    // 1. Separator-delimited words (allow trailing digit/symbol on last token)
+    const sepParts = pw.split(/[-_.\s/]+/).filter(Boolean);
+    if (sepParts.length >= 3) {
+      const cleanWords = sepParts
+        .map((p, idx) => idx === sepParts.length - 1 ? p.replace(/[0-9!@#$%^&*?]+$/, '') : p)
+        .filter(p => /^[A-Za-z]{3,}$/.test(p));
+      if (cleanWords.length >= 3 && cleanWords.length >= sepParts.length - 1) {
+        const hasTrailingExtra = /[0-9!@#$%^&*?]+$/.test(sepParts[sepParts.length - 1]);
+        return { words: cleanWords.map(w => w.toLowerCase()), hasTrailingExtra, mode: 'delimited' };
+      }
+    }
+    // 2. CamelCase / TitleCase joined words (e.g. CorrectHorseBatteryStaple)
+    const stripped = pw.replace(/[0-9!@#$%^&*?]+$/, '');
+    const camelParts = stripped.match(/[A-Z][a-z]{2,}/g);
+    if (camelParts && camelParts.join('') === stripped && camelParts.length >= 3) {
+      return { words: camelParts.map(w => w.toLowerCase()), hasTrailingExtra: stripped.length < pw.length, mode: 'camel' };
+    }
+    return null;
+  }
+
+  function analyzePasswordXRay(pw) {
+    const findingsEl = $('xrayFindings');
+    if (!pw) {
+      $('xrayEntropy').textContent = '0.0 bits';
+      $('xrayRating').textContent = 'Enter a password above';
+      $('xrayFastCrack').textContent = '—';
+      $('xraySlowCrack').textContent = '—';
+      $('xrayBarFill').style.width = '0%';
+      findingsEl.innerHTML = `<div class="finding-row"><span class="finding-badge badge-ok">Ready</span><span>Type or paste a password above to scan for common breached passwords, passphrases, keyboard walks, sequential runs, repeats, and years.</span></div>`;
+      return;
+    }
+
+    const lowerPw = pw.toLowerCase();
+    const uniqueCount = new Set(pw).size;
+    const uniqueRatio = uniqueCount / pw.length;
+    const findings = [];
+    let penaltyBits = 0;
+
+    // 1. Check exact or simple-variant match against top ~2,000 common passwords
+    let exactCommonMatch = COMMON_PASSWORDS.has(lowerPw);
+    let baseCommonMatch = false;
+    if (!exactCommonMatch) {
+      const strippedBase = lowerPw.replace(/^[^a-z]+|[^a-z]+$/g, '');
+      const leetBase = deLeet(pw).replace(/[^a-z]+$/g, '');
+      if ((strippedBase.length >= 4 && COMMON_PASSWORDS.has(strippedBase)) ||
+          (leetBase.length >= 4 && COMMON_PASSWORDS.has(leetBase))) {
+        baseCommonMatch = true;
+      }
+    }
+
+    if (exactCommonMatch) {
+      findings.push({ sev: 'danger', tag: 'Breached List', msg: 'Exact match in the top ~2,000 most common breached passwords. Attackers test this in milliseconds.' });
+    } else if (baseCommonMatch) {
+      penaltyBits += 28;
+      findings.push({ sev: 'danger', tag: 'Common Base', msg: 'Built on a top common password with simple digits, symbols, or leetspeak substitutions.' });
+    }
+
+    // 2. Check if input is a multi-word passphrase
+    const pp = detectPassphraseWords(pw);
+    let effectiveEntropy = 0;
+
+    if (pp && !exactCommonMatch) {
+      const uniqueWords = [...new Set(pp.words)];
+      let wordEntropy = 0;
+      let dicewareHits = 0;
+      for (const w of uniqueWords) {
+        if (WORDLIST_SET.has(w)) {
+          wordEntropy += Math.log2(WORDLIST.length); // ~12.925 bits
+          dicewareHits++;
+        } else {
+          wordEntropy += 10.5; // general dictionary word estimate
+        }
+      }
+      const dupCount = pp.words.length - uniqueWords.length;
+      if (dupCount > 0) {
+        wordEntropy += dupCount * 1.0;
+        findings.push({ sev: 'warn', tag: 'Repeated Word', msg: `${dupCount} repeated word(s) detected; repeated words add minimal entropy.` });
+      }
+      if (pp.hasTrailingExtra) {
+        wordEntropy += 5.0;
+      }
+      if (pp.words.length < 4) {
+        penaltyBits += 8;
+        findings.push({ sev: 'warn', tag: 'Short Phrase', msg: `Only ${pp.words.length} words detected. Aim for 5+ random Diceware words.` });
+      }
+      findings.push({
+        sev: 'ok',
+        tag: 'Passphrase',
+        msg: `Detected ${pp.words.length}-word passphrase (${uniqueWords.length} unique${dicewareHits > 0 ? `, ${dicewareHits} in Diceware list` : ''}) — scored using word-level entropy.`
+      });
+      effectiveEntropy = Math.max(4, wordEntropy - penaltyBits);
+    } else {
+      // Standard character-level analysis
+      const hasUpper = /[A-Z]/.test(pw);
+      const hasLower = /[a-z]/.test(pw);
+      const hasDigit = /[0-9]/.test(pw);
+      const hasSym = /[^A-Za-z0-9]/.test(pw);
+      let poolSize = 0;
+      if (hasUpper) poolSize += 26;
+      if (hasLower) poolSize += 26;
+      if (hasDigit) poolSize += 10;
+      if (hasSym) poolSize += 32;
+      if (poolSize === 0) poolSize = 26;
+
+      const rawEntropy = pw.length * Math.log2(poolSize);
+
+      if (pw.length < 8) {
+        penaltyBits += 14;
+        findings.push({ sev: 'danger', tag: 'Short', msg: `Only ${pw.length} characters. Aim for at least 14–16+ characters.` });
+      } else if (pw.length < 12) {
+        penaltyBits += 6;
+        findings.push({ sev: 'warn', tag: 'Length', msg: `${pw.length} characters is moderate; 16+ characters is recommended.` });
+      }
+
+      const classesCount = [hasUpper, hasLower, hasDigit, hasSym].filter(Boolean).length;
+      if (classesCount === 1) {
+        penaltyBits += 8;
+        findings.push({ sev: 'warn', tag: 'Single Class', msg: 'Uses only one character class. Mixing classes or using 5+ Diceware words improves resilience.' });
+      }
+
+      const repeatMatches = pw.match(/(.)\1{2,}/g);
+      if (repeatMatches) {
+        const repChars = repeatMatches.reduce((acc, m) => acc + m.length - 1, 0);
+        penaltyBits += repChars * 3.5;
+        findings.push({ sev: 'danger', tag: 'Repeats', msg: `Repeated character run detected (${repeatMatches.map(escapeHtml).join(', ')}).` });
+      }
+
+      const seqFound = [];
+      for (let i = 0; i <= lowerPw.length - 3; i++) {
+        const c0 = lowerPw.charCodeAt(i);
+        const c1 = lowerPw.charCodeAt(i + 1);
+        const c2 = lowerPw.charCodeAt(i + 2);
+        const isAlphaNum = /[a-z0-9]/.test(lowerPw[i]) && /[a-z0-9]/.test(lowerPw[i+1]) && /[a-z0-9]/.test(lowerPw[i+2]);
+        if (isAlphaNum && ((c1 === c0 + 1 && c2 === c1 + 1) || (c1 === c0 - 1 && c2 === c1 - 1))) {
+          seqFound.push(pw.slice(i, i + 3));
+        }
+      }
+      if (seqFound.length > 0) {
+        penaltyBits += Math.min(24, seqFound.length * 6);
+        findings.push({ sev: 'danger', tag: 'Sequence', msg: `Sequential run detected (${escapeHtml(seqFound[0])}...).` });
+      }
+
+      const walkFound = [];
+      for (const row of KEYBOARD_ROWS) {
+        const rev = [...row].reverse().join('');
+        for (let len = 4; len <= Math.min(6, lowerPw.length); len++) {
+          for (let i = 0; i <= lowerPw.length - len; i++) {
+            const sub = lowerPw.slice(i, i + len);
+            if (row.includes(sub) || rev.includes(sub)) {
+              walkFound.push(sub);
+            }
+          }
+        }
+      }
+      if (walkFound.length > 0) {
+        penaltyBits += 16;
+        findings.push({ sev: 'danger', tag: 'Keyboard Walk', msg: `Predictable keyboard pattern detected ("${escapeHtml(walkFound[0])}").` });
+      }
+
+      const yearMatch = pw.match(/(19[5-9]\d|20[0-3]\d)/g);
+      if (yearMatch) {
+        penaltyBits += 10;
+        findings.push({ sev: 'warn', tag: 'Year', msg: `Contains calendar year (${yearMatch.join(', ')}), which attackers test first.` });
+      }
+
+      if (!exactCommonMatch && !baseCommonMatch) {
+        const dictHits = [];
+        for (const w of WORDLIST) {
+          if (lowerPw.includes(w) && !dictHits.includes(w)) {
+            dictHits.push(w);
+            if (dictHits.length >= 4) break;
+          }
+        }
+        if (dictHits.length > 0 && pw.length < 16) {
+          penaltyBits += 14;
+          findings.push({ sev: 'warn', tag: 'Dictionary', msg: `Contains dictionary word "${escapeHtml(dictHits[0])}" in a short password.` });
+        }
+      }
+
+      effectiveEntropy = exactCommonMatch
+        ? Math.min(11, Math.max(4, rawEntropy * 0.25))
+        : Math.max(4, (rawEntropy * (0.45 + 0.55 * uniqueRatio)) - penaltyBits);
+    }
+
+    const meta = getStrengthMeta(effectiveEntropy);
+    $('xrayEntropy').textContent = `${effectiveEntropy.toFixed(1)} bits`;
+    $('xrayRating').textContent = `${meta.label} (${pw.length} chars, ${uniqueCount} unique)`;
+    $('xrayBarFill').style.width = `${meta.pct}%`;
+    $('xrayBarFill').style.background = meta.color;
+
+    const avgGuesses = Math.pow(2, Math.max(0, effectiveEntropy - 1));
+    $('xrayFastCrack').textContent = formatCrackTime(avgGuesses / 1e11);
+    $('xraySlowCrack').textContent = formatCrackTime(avgGuesses / 1e4);
+
+    if (findings.length === 0) {
+      findings.push({ sev: 'ok', tag: 'Clean', msg: 'No common passwords, keyboard walks, sequential runs, repeats, or years detected.' });
+    }
+
+    findingsEl.innerHTML = findings.map(f => {
+      const cls = f.sev === 'danger' ? 'badge-danger' : (f.sev === 'warn' ? 'badge-warn' : 'badge-ok');
+      return `<div class="finding-row"><span class="finding-badge ${cls}">${f.tag}</span><span>${f.msg}</span></div>`;
+    }).join('');
+  }
+
+  // =========================================================================
+  // 10. CLIPBOARD, TOAST, AUTO-WIPE TIMER & WIPE RAM
+  // =========================================================================
+  let toastTimer = null;
+  function showToast(msg) {
+    const t = $('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => t.classList.remove('show'), 2200);
+  }
+
+  async function copyToClipboard(text) {
+    if (!text) return false;
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(text);
+        return true;
+      }
+    } catch (_) {}
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      const ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      return ok;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  function wipeRamAndReset() {
+    state.currentSecret = '';
+    state.currentEntropy = 0;
+    state.isWiped = true;
+    state.batchList = [];
+    renderBatchList();
+    $('detMaster').value = '';
+    $('detSite').value = '';
+    $('detCounter').value = '1';
+    $('deriveStatus').textContent = '';
+    $('xrayInput').value = '';
+    analyzePasswordXRay('');
+    clipboardNotice.style.display = 'none';
+    renderOutput();
+    showToast('Fields & output cleared');
+  }
+
+  function updateAutoWipeUI() {
+    const btn = $('autoWipeBtn');
+    const lbl = $('autoWipeLabel');
+    if (state.autoWipeEnabled) {
+      btn.classList.add('timer-active');
+      lbl.textContent = `Clear: ${state.autoWipeSeconds}s`;
+    } else {
+      btn.classList.remove('timer-active');
+      lbl.textContent = 'Timer: Off';
+    }
+  }
+
+  function resetAutoWipeCountdown() {
+    if (state.autoWipeEnabled) {
+      state.autoWipeSeconds = 60;
+      updateAutoWipeUI();
+    }
+  }
+
+  function toggleAutoWipeTimer() {
+    state.autoWipeEnabled = !state.autoWipeEnabled;
+    clearInterval(state.autoWipeInterval);
+    if (state.autoWipeEnabled) {
+      state.autoWipeSeconds = 60;
+      updateAutoWipeUI();
+      state.autoWipeInterval = setInterval(() => {
+        state.autoWipeSeconds--;
+        if (state.autoWipeSeconds <= 0) {
+          wipeRamAndReset();
+          state.autoWipeSeconds = 60;
+        }
+        updateAutoWipeUI();
+      }, 1000);
+      showToast('Auto-Clear Timer enabled (60s)');
+    } else {
+      updateAutoWipeUI();
+      showToast('Auto-Clear Timer turned off');
+    }
+  }
+
+  // =========================================================================
+  // 11. EVENT LISTENERS & INITIALIZATION
+  // =========================================================================
+  document.querySelectorAll('.view-tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      const target = tab.dataset.tab;
+      state.activeTab = target;
+      document.querySelectorAll('.view-tab').forEach(t => {
+        const active = t.dataset.tab === target;
+        t.classList.toggle('active', active);
+        t.setAttribute('aria-selected', String(active));
+      });
+      document.querySelectorAll('.workspace').forEach(ws => {
+        ws.classList.toggle('active', ws.id === `ws-${target}`);
+      });
+
+      outputCard.classList.toggle('hidden', target === 'xray');
+      if (target === 'password') generatePasswordMain();
+      else if (target === 'passphrase') generatePassphraseMain();
+      else if (target === 'keys') generateDevKey(state.activeKeyType);
+    });
+  });
+
+  // Output card buttons
+  $('regenerateBtn').addEventListener('click', () => {
+    if (state.activeTab === 'password') generatePasswordMain();
+    else if (state.activeTab === 'passphrase') generatePassphraseMain();
+    else if (state.activeTab === 'keys') generateDevKey(state.activeKeyType);
+  });
+
+  $('copyBtn').addEventListener('click', async () => {
+    if (state.isWiped || !state.currentSecret) return;
+    const ok = await copyToClipboard(state.currentSecret);
+    if (ok) {
+      clipboardNotice.style.display = 'inline';
+      showToast('Copied to clipboard!');
+    }
+  });
+
+  $('maskToggleBtn').addEventListener('click', () => {
+    state.isMasked = !state.isMasked;
+    renderOutput();
+    renderBatchList();
+  });
+
+  // Theme toggle
+  $('themeToggleBtn').addEventListener('click', () => {
+    const html = document.documentElement;
+    const next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    html.setAttribute('data-theme', next);
+    const isDark = next === 'dark';
+    $('iconMoon').style.display = isDark ? 'none' : 'inline';
+    $('iconSun').style.display = isDark ? 'inline' : 'none';
+  });
+
+  $('autoWipeBtn').addEventListener('click', toggleAutoWipeTimer);
+  $('wipeRamBtn').addEventListener('click', wipeRamAndReset);
+
+  // Password workspace controls
+  $('pwLengthSlider').addEventListener('input', e => {
+    $('pwLengthInput').value = e.target.value;
+    generatePasswordMain();
+  });
+  $('pwLengthInput').addEventListener('change', generatePasswordMain);
+  ['chkUpper', 'chkLower', 'chkDigits', 'chkSymbols', 'chkExcludeAmbiguous', 'chkGuaranteeClass', 'chkPronounceable'].forEach(id => {
+    $(id).addEventListener('change', generatePasswordMain);
+  });
+  $('customSymbolsInput').addEventListener('input', generatePasswordMain);
+
+  document.querySelectorAll('[data-batch]').forEach(btn => {
+    btn.addEventListener('click', () => generateBatch(parseInt(btn.dataset.batch, 10)));
+  });
+  $('copyAllBatchBtn').addEventListener('click', async () => {
+    if (state.batchList.length === 0) return;
+    const text = state.batchList.map(item => item.secret).join('\n');
+    if (await copyToClipboard(text)) {
+      showToast(`Copied all ${state.batchList.length} passwords!`);
+    }
+  });
+  $('downloadBatchTxtBtn').addEventListener('click', () => {
+    if (state.batchList.length === 0) return;
+    const text = state.batchList.map(item => item.secret).join('\n') + '\n';
+    const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'pureoffline-passwords.txt';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    showToast('Downloaded pureoffline-passwords.txt');
+  });
+  $('clearBatchBtn').addEventListener('click', () => {
+    state.batchList = [];
+    renderBatchList();
+  });
+  $('batchList').addEventListener('click', async e => {
+    const btn = e.target.closest('[data-copy-batch]');
+    if (!btn) return;
+    const idx = parseInt(btn.dataset.copyBatch, 10);
+    const item = state.batchList[idx];
+    if (item && await copyToClipboard(item.secret)) {
+      showToast('Batch credential copied!');
+    }
+  });
+
+  // Passphrase workspace controls
+  $('ppWordSlider').addEventListener('input', e => {
+    $('ppWordInput').value = e.target.value;
+    generatePassphraseMain();
+  });
+  $('ppWordInput').addEventListener('change', generatePassphraseMain);
+  $('chkPpAppend').addEventListener('change', generatePassphraseMain);
+
+  $('ppSepGroup').addEventListener('click', e => {
+    const btn = e.target.closest('[data-sep]');
+    if (!btn) return;
+    state.ppSep = btn.dataset.sep;
+    document.querySelectorAll('#ppSepGroup .pill-opt').forEach(b => b.classList.toggle('active', b === btn));
+    generatePassphraseMain();
+  });
+
+  $('ppCaseGroup').addEventListener('click', e => {
+    const btn = e.target.closest('[data-case]');
+    if (!btn) return;
+    state.ppCase = btn.dataset.case;
+    document.querySelectorAll('#ppCaseGroup .pill-opt').forEach(b => b.classList.toggle('active', b === btn));
+    generatePassphraseMain();
+  });
+
+  // Keys & PINs workspace controls
+  $('pinButtons').addEventListener('click', e => {
+    const btn = e.target.closest('[data-pin]');
+    if (!btn) return;
+    generatePin(parseInt(btn.dataset.pin, 10));
+  });
+
+  $('devKeyGrid').addEventListener('click', e => {
+    const btn = e.target.closest('[data-keytype]');
+    if (!btn) return;
+    generateDevKey(btn.dataset.keytype);
+  });
+
+  $('deriveBtn').addEventListener('click', deriveDeterministicKey);
+
+  // X-Ray workspace controls
+  $('xrayInput').addEventListener('input', e => {
+    resetAutoWipeCountdown();
+    analyzePasswordXRay(e.target.value);
+  });
+  $('xrayMaskBtn').addEventListener('click', () => {
+    const inp = $('xrayInput');
+    const isPw = inp.type === 'password';
+    inp.type = isPw ? 'text' : 'password';
+    $('xrayMaskBtn').textContent = isPw ? 'Mask' : 'Show';
+  });
+  $('xrayClearBtn').addEventListener('click', () => {
+    $('xrayInput').value = '';
+    analyzePasswordXRay('');
+  });
+
+  // Respect OS dark-mode preference on initial load
+  if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+    document.documentElement.setAttribute('data-theme', 'dark');
+    $('iconMoon').style.display = 'none';
+    $('iconSun').style.display = 'inline';
+  }
+
+  // Initial instant generation on load
+  generatePasswordMain();
+})();
+</script>
+</body>
+</html>

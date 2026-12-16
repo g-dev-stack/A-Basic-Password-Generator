@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 76" width="320" height="76" role="img" aria-label="PassLite">
+  <style>
+    .wordmark {
+      font-family: "New York", "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
+      font-style: italic;
+      font-weight: 500;
+      font-size: 52px;
+      letter-spacing: -0.025em;
+      fill: #1f1c1a;
+    }
+    .key-stroke {
+      stroke: #eb7b5c;
+    }
+    .pill-bg {
+      fill: rgba(235, 123, 92, 0.13);
+      stroke: rgba(235, 123, 92, 0.28);
+    }
+    @media (prefers-color-scheme: dark) {
+      .wordmark {
+        fill: #f5f2f6;
+      }
+      .key-stroke {
+        stroke: #f08e73;
+      }
+      .pill-bg {
+        fill: rgba(240, 142, 115, 0.16);
+        stroke: rgba(240, 142, 115, 0.32);
+      }
+    }
+  </style>
+  <rect class="pill-bg" x="14" y="16" width="44" height="44" rx="14" stroke-width="1.2" />
+  <g class="key-stroke" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" transform="translate(24, 26)">
+    <circle cx="7.5" cy="15.5" r="4.5" />
+    <path d="M10.8 12.2L20 3M17 6l2.5 2.5M14.5 8.5l2 2" />
+  </g>
+  <text class="wordmark" x="74" y="54">PassLite</text>
+</svg>
