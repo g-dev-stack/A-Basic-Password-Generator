@@ -1,34 +1,34 @@
-<div align="center">
+&lt;div align=&quot;center&quot;&gt;
 
-<!-- Warm Minimalist Header matching PassLite UI -->
+&lt;!-- Warm Minimalist Header matching A Basic Password Generator UI --&gt;
 
-<h1>
-<img src="./assets/logo_header.svg" alt="PassLite" height="64">
-</h1>
+&lt;h1&gt;
+&lt;img src=&quot;./assets/logo_header.svg&quot; alt=&quot;A Basic Password Generator&quot; height=&quot;64&quot;&gt;
+&lt;/h1&gt;
 
-<p><strong>Fast, private password generator, passphrase builder, and strength X-Ray right in your browser—with zero network calls, zero ads, and zero tracking.</strong></p>
+&lt;p&gt;&lt;strong&gt;Fast, private password generator, passphrase builder, and strength X-Ray right in your browser—with zero network calls, zero ads, and zero tracking.&lt;/strong&gt;&lt;/p&gt;
 
-<!-- Aesthetic Status Badges matching the app's pill tags -->
-<p>
-<img src="https://img.shields.io/badge/100%25_Local-No_Network_Calls-d9e8dc?style=for-the-badge&labelColor=e8f2ea&color=2d5a3c" alt="100% Local">
-<img src="https://img.shields.io/badge/Zero_Telemetry-CSPRNG\_%2B_CSP-f5e6e0?style=for-the-badge&labelColor=faf2ef&color=8c4a32" alt="Zero Telemetry">
-<img src="https://img.shields.io/badge/Single_HTML-Offline_Ready-eceae4?style=for-the-badge&labelColor=f5f4f0&color=4a4843" alt="Single HTML File">
-</p>
+&lt;!-- Aesthetic Status Badges matching the app&#39;s pill tags --&gt;
+&lt;p&gt;
+&lt;img src=&quot;https://img.shields.io/badge/100%25_Local-No_Network_Calls-d9e8dc?style=for-the-badge&amp;labelColor=e8f2ea&amp;color=2d5a3c&quot; alt=&quot;100% Local&quot;&gt;
+&lt;img src=&quot;https://img.shields.io/badge/Zero_Telemetry-CSPRNG\_%2B_CSP-f5e6e0?style=for-the-badge&amp;labelColor=faf2ef&amp;color=8c4a32&quot; alt=&quot;Zero Telemetry&quot;&gt;
+&lt;img src=&quot;https://img.shields.io/badge/Single_HTML-Offline_Ready-eceae4?style=for-the-badge&amp;labelColor=f5f4f0&amp;color=4a4843&quot; alt=&quot;Single HTML File&quot;&gt;
+&lt;/p&gt;
 
-<!-- Primary Action Button matching the terracotta-coral CTA -->
-<a href="./PassLite.html">
-<img src="https://img.shields.io/badge/%E2%AC%87%EF%B8%8F_Download_PassLite-e07356?style=for-the-badge&logoColor=white" alt="Download PassLite" height="42">
-</a>
+&lt;!-- Primary Action Button matching the terracotta-coral CTA --&gt;
+&lt;a href=&quot;./A-Basic-Password-Generator.html&quot;&gt;
+&lt;img src=&quot;https://img.shields.io/badge/%E2%AC%87%EF%B8%8F_Download_A_Basic_Password_Generator-e07356?style=for-the-badge&amp;logoColor=white&quot; alt=&quot;Download A Basic Password Generator&quot; height=&quot;42&quot;&gt;
+&lt;/a&gt;
 
-<p><sub><em>(If clicking opens the code view on GitHub, click the <strong>Download raw file</strong> button on the right side to save it.)</em></sub></p>
+&lt;p&gt;&lt;sub&gt;&lt;em&gt;(If clicking opens the code view on GitHub, click the &lt;strong&gt;Download raw file&lt;/strong&gt; button on the right side to save it.)&lt;/em&gt;&lt;/sub&gt;&lt;/p&gt;
 
-</div>
+&lt;/div&gt;
 
 ## Features at a Glance
 
 ### 1. Password, Pronounceable & Batch Generator
 
-<p align="center"><img src="./assets/image_1.png" alt="PassLite Password Generator Interface" width="100%"></p>
+&lt;p align=&quot;center&quot;&gt;&lt;img src=&quot;./assets/image_1.png&quot; alt=&quot;A Basic Password Generator Interface&quot; width=&quot;100%&quot;&gt;&lt;/p&gt;
 
 * **True OS Randomness:** Generates 8–128 character passwords using `crypto.getRandomValues` with rejection sampling and Fisher-Yates shuffling.
 
@@ -38,7 +38,7 @@
 
 ### 2. Offline Strength X-Ray & Pattern Scanner
 
-<p align="center"><img src="./assets/image_2.png" alt="PassLite Offline Strength X-Ray Interface" width="100%"></p>
+&lt;p align=&quot;center&quot;&gt;&lt;img src=&quot;./assets/image_2.png&quot; alt=&quot;A Basic Password Generator Offline Strength X-Ray Interface&quot; width=&quot;100%&quot;&gt;&lt;/p&gt;
 
 * **Breached-List & Leetspeak Check:** Instantly flags exact matches and common variants against an embedded \~2,200-entry common password set.
 
@@ -58,26 +58,26 @@ There is nothing to install and no sign-up required. Everything runs inside your
 
 ## What You Can Do
 
-<table>
-<tr>
-<td width="50%" valign="top">
-<h4>Generators &amp; Formats</h4>
-<ul>
-<li><strong>Random &amp; Pronounceable Passwords:</strong> Customize length (8–128), character classes, custom allowed symbols for picky portals, and exclude ambiguous chars (<code>0, O, o, 1, l, I, |</code>).</li>
-<li><strong>7,776-Word Diceware Passphrases:</strong> Build 3–12 word passphrases (\~12.9 bits/word) with custom separators, casing modes, and optional digit+symbol suffixes.</li>
-<li><strong>PINs &amp; Dev Keys:</strong> Generate pattern-safe 4–12 digit PINs, UUID v4, 128/256/512-bit Hex, Base64/Base64URL, WPA2/WPA3 Wi-Fi keys, and Crockford Base32 recovery codes.</li>
-</ul>
-</td>
-<td width="50%" valign="top">
-<h4>Privacy &amp; Verification</h4>
-<ul>
-<li><strong>Stateless Deterministic Mode:</strong> Optional PBKDF2-SHA-256 (300,000 iterations) key derivation from Master Secret + Site + Counter—nothing is ever saved.</li>
-<li><strong>Non-Replicable Standard Mode:</strong> Passwords, passphrases, PINs, and dev keys use no seed phrase or PRNG seed—every click pulls fresh OS entropy.</li>
-<li><strong>Browser-Enforced Offline Lock:</strong> Strict <code>Content-Security-Policy (default-src 'none')</code>, zero cookies, zero <code>localStorage</code>, plus 60s Auto-Clear Timer and instant Clear button.</li>
-</ul>
-</td>
-</tr>
-</table>
+&lt;table&gt;
+&lt;tr&gt;
+&lt;td width=&quot;50%&quot; valign=&quot;top&quot;&gt;
+&lt;h4&gt;Generators &amp;amp; Formats&lt;/h4&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Random &amp;amp; Pronounceable Passwords:&lt;/strong&gt; Customize length (8–128), character classes, custom allowed symbols for picky portals, and exclude ambiguous chars (&lt;code&gt;0, O, o, 1, l, I, |&lt;/code&gt;).&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;7,776-Word Diceware Passphrases:&lt;/strong&gt; Build 3–12 word passphrases (\~12.9 bits/word) with custom separators, casing modes, and optional digit+symbol suffixes.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;PINs &amp;amp; Dev Keys:&lt;/strong&gt; Generate pattern-safe 4–12 digit PINs, UUID v4, 128/256/512-bit Hex, Base64/Base64URL, WPA2/WPA3 Wi-Fi keys, and Crockford Base32 recovery codes.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/td&gt;
+&lt;td width=&quot;50%&quot; valign=&quot;top&quot;&gt;
+&lt;h4&gt;Privacy &amp;amp; Verification&lt;/h4&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Stateless Deterministic Mode:&lt;/strong&gt; Optional PBKDF2-SHA-256 (300,000 iterations) key derivation from Master Secret + Site + Counter—nothing is ever saved.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Non-Replicable Standard Mode:&lt;/strong&gt; Passwords, passphrases, PINs, and dev keys use no seed phrase or PRNG seed—every click pulls fresh OS entropy.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Browser-Enforced Offline Lock:&lt;/strong&gt; Strict &lt;code&gt;Content-Security-Policy (default-src &#39;none&#39;)&lt;/code&gt;, zero cookies, zero &lt;code&gt;localStorage&lt;/code&gt;, plus 60s Auto-Clear Timer and instant Clear button.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/table&gt;
 
 ## Modes & Cryptographic Specs
 
@@ -93,9 +93,9 @@ There is nothing to install and no sign-up required. Everything runs inside your
 
 **Copyright © 2026 Gokul K L. All Rights Reserved.**
 
-PassLite is **free for personal, non-commercial, offline use**. Commercial use, selling, rebranding, or re-launching it under another name or website is not permitted without written permission. See the [LICENSE](https://www.google.com/search?q=.%2FLICENSE) file for full details.
+A Basic Password Generator is **free for personal, non-commercial, offline use**. Commercial use, selling, rebranding, or re-launching it under another name or website is not permitted without written permission. See the [LICENSE](https://www.google.com/search?q=.%2FLICENSE) file for full details.
 
-<div align="center">
+&lt;div align=&quot;center&quot;&gt;
 
-<code>Your secrets never leave your device.</code>
-</div>
+&lt;code&gt;Your secrets never leave your device.&lt;/code&gt;
+&lt;/div&gt;
