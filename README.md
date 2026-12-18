@@ -1,6 +1,6 @@
 <div align="center">
 
-<!-- Warm Minimalist Header matching A Basic Password Generator UI -->
+<!-- Google Material 3 Header matching A Basic Password Generator UI -->
 
 <h1>
   <img src="./assets/logo_header.svg" alt="A Basic Password Generator" height="64">
@@ -8,16 +8,16 @@
 
 <p><strong>Fast, private password generator, passphrase builder, and strength X-Ray right in your browser—with zero network calls, zero ads, and zero tracking.</strong></p>
 
-<!-- Aesthetic Status Badges matching the app's pill tags -->
+<!-- Material 3 Pill Status Badges -->
 <p>
-  <img src="https://img.shields.io/badge/100%25_Local-No_Network_Calls-d9e8dc?style=for-the-badge&labelColor=e8f2ea&color=2d5a3c" alt="100% Local">
-  <img src="https://img.shields.io/badge/Zero_Telemetry-CSPRNG_%2B_CSP-f5e6e0?style=for-the-badge&labelColor=faf2ef&color=8c4a32" alt="Zero Telemetry">
-  <img src="https://img.shields.io/badge/Single_HTML-Offline_Ready-eceae4?style=for-the-badge&labelColor=f5f4f0&color=4a4843" alt="Single HTML File">
+  <img src="./assets/badge-local.svg" alt="100% Local: No Network Calls" height="32">
+  <img src="./assets/badge-telemetry.svg" alt="Zero Telemetry: CSPRNG + CSP" height="32">
+  <img src="./assets/badge-offline.svg" alt="Single HTML: Offline Ready" height="32">
 </p>
 
-<!-- Primary Action Button matching the terracotta-coral CTA -->
+<!-- Primary Action Button (Material 3 Pill) -->
 <a href="./A_Basic_Password_Generator.html">
-  <img src="https://img.shields.io/badge/%E2%AC%87%EF%B8%8F_Download_A_Basic_Password_Generator-e07356?style=for-the-badge&logoColor=white" alt="Download A Basic Password Generator" height="42">
+  <img src="./assets/btn-download.svg" alt="Download A Basic Password Generator" height="44">
 </a>
 
 <p><sub><em>(If clicking opens the code view on GitHub, click the <strong>Download raw file</strong> button on the right side to save it.)</em></sub></p>
